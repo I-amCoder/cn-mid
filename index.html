@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CC251 Computer Networks mid prep: notes, formulas, calculators, solved numericals and flashcards.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>CN Mid Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: teaching-site style. Sticky left sidebar (topics + progress), full-width content of card grids. White, single light theme by choice. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --soft:#f6f7f9; --ink:#1f232b; --muted:#5d6472; --line:#e3e6ea;
+  --blue:#1865f2; --blue-soft:#edf3ff; --green:#0a8a2a; --green-soft:#e9f8ec;
+  --amber:#9a5300; --amber-soft:#fff5e3; --red:#c4321c;
+  --card:#ffffff; --on-blue:#ffffff; --h1:#ffe8cc; --h2:#dbeafe; --h3:#dcfce7; --h4:#f3e8ff;
+  --f:"Nunito","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+
+:root[data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#11151b; --card:#181d25; --soft:#212732; --ink:#e8ebf1; --muted:#a2abba; --line:#2d3441;
+  --blue:#7aa7ff; --blue-soft:#1b2944; --green:#55d483; --green-soft:#15301f;
+  --amber:#ffb85c; --amber-soft:#30250f; --red:#ff806d;
+  --on-blue:#0b1426; --h1:#4a3516; --h2:#1d3456; --h3:#173b25; --h4:#35254f;
+}
+.mode{font:inherit;font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;margin:12px 8px 0;white-space:nowrap}
+.mode:hover{border-color:var(--blue)}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{color:var(--ink);font-family:var(--f);font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--card)}
+h1{font-size:1.9rem;font-weight:800;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.5rem;font-weight:800;margin:0;text-wrap:balance}
+h3{font-size:1.08rem;font-weight:800;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.25em} li+li{margin-top:5px}
+a{color:var(--blue)}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+b.k{color:var(--blue)}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px max(16px,env(safe-area-inset-left,0px));background:var(--card)}
+.brand{font-weight:800;font-size:1.15rem;padding:0 8px}
+.brand small{display:block;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.prog{margin:16px 8px 8px;display:flex;flex-direction:column;gap:6px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.navgrp{margin-top:16px}
+.navgrp .gl{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 8px 4px}
+aside a{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:.94rem;padding:6px 10px;border-radius:8px}
+aside a:hover{background:var(--soft)}
+aside a.on{background:var(--blue-soft);color:var(--blue)}
+aside a .tick{font-size:.8rem;color:var(--green);font-weight:800}
+
+main{padding:22px max(18px,env(safe-area-inset-right,0px)) 60px 32px;display:flex;flex-direction:column;gap:26px;min-width:0}
+.pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px}
+.pager .cnt{align-self:center;font-weight:800;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.pg{font:inherit;display:flex;flex-direction:column;gap:1px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:12px;cursor:pointer;min-width:0;max-width:42%;text-align:left}
+.pg.next{text-align:right;align-items:flex-end;border-color:var(--blue);background:var(--blue);color:var(--on-blue)}
+.pg small{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.pg span{font-weight:800;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pg:hover{border-color:var(--blue)}
+.pg[disabled]{visibility:hidden}
+.pager.bot{border-top:2px solid var(--line);padding-top:18px}
+.donebar{display:flex;justify-content:center}
+@media (max-width:520px){.pg{max-width:46%;padding:8px 12px}.pager .cnt{display:none}}
+section{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sh .kick{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.done-btn{font:inherit;font-size:.86rem;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.lead{font-size:1.05rem;max-width:80ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px;align-items:start}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--card);min-width:0}
+.card.span{grid-column:1/-1}
+.remember{background:var(--blue-soft);border-radius:10px;padding:10px 14px}
+.remember>b:first-child{color:var(--blue)}
+.tip{background:var(--amber-soft);border-radius:10px;padding:10px 14px}
+.tip>b:first-child{color:var(--amber)}
+.good{background:var(--green-soft);border-radius:10px;padding:10px 14px}
+.good>b:first-child{color:var(--green)}
+.star{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);vertical-align:middle}
+.pill.g{background:var(--green-soft);color:var(--green)}
+.pill.a{background:var(--amber-soft);color:var(--amber)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:700}
+
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{font-weight:800;background:var(--soft)}
+td.c,th.c{text-align:center}
+.mono{font-family:var(--mono)}
+pre{font-family:var(--mono);font-size:.86rem;background:var(--soft);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:0;line-height:1.45}
+
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.95em}
+.fr>span{padding:1px 5px;white-space:nowrap}
+.fr>span:first-child{border-bottom:1.6px solid currentColor}
+.eq{line-height:2.3}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;align-items:start}
+.fx{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.fx-h{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.fx-h .name{font-size:1.12rem;font-weight:800}
+.fx-f{font-family:var(--mono);font-weight:700;font-size:1.25rem;color:var(--blue);background:var(--blue-soft);border-radius:10px;padding:14px 16px;text-align:center;line-height:2.2;overflow-x:auto}
+.sym td.s{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.sym td{font-size:.9rem}
+.fx-ex{background:var(--green-soft);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.lbl2{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green)}
+[hidden]{display:none!important}
+.formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fcard .f{font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--blue);display:flex;align-items:center;flex-wrap:wrap;gap:2px;min-height:2.6em}
+.fcard .name{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vars{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:.9rem;background:var(--soft);border-radius:8px;padding:8px 10px}
+.vars dt{font-family:var(--mono);font-weight:700;color:var(--ink);white-space:nowrap}
+.vars dd{margin:0;color:var(--muted)}
+.fcard .w{font-size:.9rem;color:var(--muted)}
+
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:800;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show";font-size:.8rem;font-weight:800;color:var(--blue);flex:none;border:1.5px solid var(--blue-soft);padding:2px 10px;border-radius:999px}
+details[open] summary::after{content:"Hide"}
+details .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.q{font-weight:600}
+.steps{counter-reset:s;list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:8px;margin:0;align-items:start}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:7px}
+.steps li>span{line-height:2.3}
+.ans{font-weight:800;color:var(--green)}
+
+.flow{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:.82rem}
+.flow .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flow .lab{width:92px;font-family:var(--f);font-weight:800;font-size:.85rem;flex:none}
+.flow .bx{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.flow .bx span{padding:3px 8px}
+.h1c{background:var(--h1)}.h2c{background:var(--h2)}.h3c{background:var(--h3)}.h4c{background:var(--h4)}.dc{background:var(--soft)}
+
+.plan{display:flex;flex-direction:column}
+.plan div{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan div:last-child{border-bottom:0}
+.plan .t{font-weight:800;color:var(--blue)}
+
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.calc input{font:inherit;font-size:.98rem;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;width:100%;min-width:0;font-family:var(--mono)}
+.calc input:focus{outline:none;border-color:var(--blue)}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.out{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-height:60px}
+.out .big{font-weight:800;color:var(--green);font-size:1.05rem}
+.out .err{color:var(--red);font-weight:700}
+.btn{font:inherit;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.fc{border:1px solid var(--line);border-radius:16px;padding:30px 22px;text-align:center;display:flex;flex-direction:column;gap:14px;min-height:210px;justify-content:center;max-width:720px;width:100%;margin:0 auto}
+.fc .qq{font-size:1.2rem;font-weight:800}
+.fc .aa{font-size:1.05rem;color:var(--green);font-weight:700}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:10;border-right:0;border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));display:flex;gap:4px;overflow-x:auto;align-items:center}
+  .brand,.prog,.navgrp .gl{display:none}
+  .mode{margin:0}
+  .navgrp{margin:0;display:flex;gap:4px}
+  aside a{white-space:nowrap;font-size:.86rem;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+  main{padding:22px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+  html{scroll-padding-top:70px}
+}
+@media (max-width:520px){h1{font-size:1.55rem}.plan div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="layout">
+<aside aria-label="Topics">
+  <div class="brand">CN Mid Prep<small>CC251 · Laraib Kanwal · V3</small></div>
+  <button class="mode" id="modeBtn" type="button" aria-label="Switch light or dark mode"></button>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="small muted" id="ptxt"></span></div>
+  <div class="navgrp"><div class="gl">Start</div>
+    <a href="#exam">Exam info</a><a href="#plan">Study plan</a></div>
+  <div class="navgrp"><div class="gl">Toolkit</div>
+    <a href="#formulas">Formula sheet</a><a href="#calc">Calculators</a></div>
+  <div class="navgrp"><div class="gl">Lessons</div>
+    <a href="#w1" data-t="w1">W1 · Network basics<span class="tick"></span></a>
+    <a href="#w2" data-t="w2">W2 · OSI &amp; TCP/IP<span class="tick"></span></a>
+    <a href="#w3" data-t="w3">W3 · Edge, core, switching<span class="tick"></span></a>
+    <a href="#w4" data-t="w4">W4 · Delay &amp; media<span class="tick"></span></a>
+    <a href="#w5" data-t="w5">W5 · Wireless &amp; cellular<span class="tick"></span></a>
+    <a href="#w6" data-t="w6">W6 · Data link &amp; access<span class="tick"></span></a>
+    <a href="#w7" data-t="w7">W7 · CSMA &amp; errors<span class="tick"></span></a>
+    <a href="#w8a" data-t="w8a">W8 · Flow control<span class="tick"></span></a>
+    <a href="#w8b" data-t="w8b">W8 · Network layer &amp; IP<span class="tick"></span></a></div>
+  <div class="navgrp"><div class="gl">Practice</div>
+    <a href="#solved" data-t="solved">Solved numericals<span class="tick"></span></a>
+    <a href="#practice" data-t="practice">Practice set<span class="tick"></span></a>
+    <a href="#past" data-t="past">Past quiz Qs<span class="tick"></span></a>
+    <a href="#likely" data-t="likely">Likely exam Qs<span class="tick"></span></a>
+    <a href="#test">Self-test</a></div>
+</aside>
+
+<main>
+<div class="pager" id="pgTop"></div>
+
+<!-- ===================== EXAM ===================== -->
+<section id="exam">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span class="pill">Mid Term · Monday 14 December 2026</span>
+    <h1>Computer Networks mid: everything in one page</h1>
+    <p class="lead muted">Made from your LMS slides (Week 1–8), Quiz 1 and 2, Assignment 1 and 2, and the teacher's email. Read the lesson, then do the numericals, then test yourself.</p>
+    <div class="tags"><span class="tag">1 hour, lengthy paper</span><span class="tag">No retake</span><span class="tag">Short Qs</span><span class="tag">Long Qs</span><span class="tag">Numericals</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>What the teacher said</h3>
+      <ul>
+        <li>Cover LMS slides <b>Week 1 to Week 8</b></li>
+        <li><b class="k">Network layer responsibilities</b> and <b class="k">classful addressing</b> are included</li>
+        <li><b class="k">Numericals from Kurose (Top-Down Approach), Chapter 1</b></li>
+        <li>Previous quizzes are on LMS Week 8</li>
+        <li>Come on time; the paper is lengthy</li>
+      </ul></div>
+    <div class="card"><h3>Most important topics</h3>
+      <div class="tbl"><table>
+        <tr><td><span class="star">★★★</span></td><td>Delays &amp; throughput</td><td><span class="pill">Numerical</span></td></tr>
+        <tr><td><span class="star">★★★</span></td><td>CRC &amp; Hamming code</td><td><span class="pill">Numerical</span></td></tr>
+        <tr><td><span class="star">★★★</span></td><td>OSI layers (WhatsApp)</td><td><span class="pill a">Long</span></td></tr>
+        <tr><td><span class="star">★★★</span></td><td>Classful IP + network layer</td><td><span class="pill a">Long</span> <span class="pill">Num</span></td></tr>
+        <tr><td><span class="star">★★</span></td><td>Packet vs circuit switching</td><td><span class="pill g">Short</span></td></tr>
+        <tr><td><span class="star">★★</span></td><td>GBN vs SR · CSMA/CD vs CA</td><td><span class="pill g">Short</span></td></tr>
+        <tr><td><span class="star">★</span></td><td>Types, topologies, media, wireless</td><td><span class="pill g">Short</span></td></tr>
+      </table></div></div>
+    <div class="card"><h3>In the exam hall</h3>
+      <ol>
+        <li>Start with the <b>numericals</b>. They are quick full marks.</li>
+        <li>Write the <b>formula</b> → put in the values → answer <b>with units</b>. Step marking is there.</li>
+        <li>Convert first: <b>bytes × 8 = bits</b>, km × 1000 = m, Mbps = 10⁶ bps.</li>
+        <li>Short Q = 3–4 lines. Long Q = diagram + points.</li>
+        <li>Spend at most ~10 min on any one question.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ===================== PLAN ===================== -->
+<section id="plan">
+  <div class="sh"><div><div class="kick">Tonight</div><h2>Study plan (about 6 hours)</h2></div></div>
+  <div class="cards">
+    <div class="card"><div class="plan">
+      <div><span class="t">90 min</span><span><b>Week 3–4 + Formula sheet.</b> Delays and throughput. Then solve Assignment 1 Q3–Q5 yourself.</span></div>
+      <div><span class="t">60 min</span><span><b>Week 7.</b> CRC + Hamming. Do Assignment 2 on paper, then check with the calculators.</span></div>
+      <div><span class="t">45 min</span><span><b>Week 2.</b> OSI + TCP/IP. Practise the WhatsApp long question.</span></div>
+    </div></div>
+    <div class="card"><div class="plan">
+      <div><span class="t">45 min</span><span><b>Week 6–8.</b> ALOHA, CSMA, Stop-and-Wait, GBN vs SR.</span></div>
+      <div><span class="t">30 min</span><span><b>Week 8.</b> Network layer responsibilities + classful IP.</span></div>
+      <div><span class="t">30 min</span><span><b>Past Qs + Likely Qs + Self-test.</b> Then <b>sleep</b>.</span></div>
+    </div></div>
+    <div class="card"><h3>How to use this page</h3>
+      <ul>
+        <li>Press <b>Mark as done</b> at the top of each lesson. The sidebar shows your progress.</li>
+        <li>In numericals, try first, then press <b>Show</b>.</li>
+        <li>Use the <b>Calculators</b> to check your own answers.</li>
+        <li>End with the <b>Self-test</b> flashcards.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ===================== FORMULAS ===================== -->
+<section id="formulas">
+  <div class="sh"><div><div class="kick">Toolkit</div><h2>Formula sheet, broken down</h2></div></div>
+  <p class="muted">Each formula shows what it means, what every symbol stands for (with its unit), a worked example, and a common mistake. Pick a topic to focus on.</p>
+  <div class="chips" role="group" aria-label="Formula topics"><button class="chip on" data-g="all">All (22)</button>
+<button class="chip" data-g="delay">Delay (9)</button>
+<button class="chip" data-g="thr">Throughput & sharing (5)</button>
+<button class="chip" data-g="link">Flow control & ALOHA (3)</button>
+<button class="chip" data-g="err">Error detection (3)</button>
+<button class="chip" data-g="addr">Addressing & topology (2)</button>
+</div>
+  <div class="tip"><b>Unit traps:</b> 1 byte = 8 bits · 1 MB = 8 × 10⁶ bits · 1 Mbps = 10⁶ bps · 1 kbps = 10³ bps · 1 ms = 10⁻³ s · 1 µs = 10⁻⁶ s · 1 km = 1000 m</div>
+  <div class="fxgrid">
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Transmission delay</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>trans</sub> = <span class="fr"><span>L</span><span>R</span></span></div>
+    <p><b>In simple words:</b> How long the sender takes to push <b>all the bits</b> of one packet onto the wire. A bigger packet or a slower link means more time.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">L</td><td>Length (size) of the packet</td><td>bits</td><td>bytes × 8</td></tr><tr><td class="s">R</td><td>Transmission rate (bandwidth) of the link</td><td>bits per second (bps)</td><td>Mbps × 10⁶, kbps × 10³</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>L = 1500 bytes = 1500 × 8 = 12,000 bits</span></li><li><span>R = 10 Mbps = 10 × 10⁶ = 10⁷ bps</span></li><li><span>d<sub>trans</sub> = <span class="fr"><span>12,000</span><span>10⁷</span></span> = 0.0012 s = <b>1.2 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Forgetting to change bytes to bits (× 8) or Mbps to bps (× 10⁶).</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Propagation delay</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>prop</sub> = <span class="fr"><span>d</span><span>s</span></span></div>
+    <p><b>In simple words:</b> How long <b>one bit</b> takes to travel from one end of the link to the other, like the driving time on a motorway.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">d</td><td>Distance (length of the link)</td><td>metres (m)</td><td>km × 1000</td></tr><tr><td class="s">s</td><td>Propagation speed of the signal in the medium</td><td>m/s</td><td>usually 2 × 10⁸ to 3 × 10⁸ m/s</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>d = 1000 km = 10⁶ m</span></li><li><span>s = 2 × 10⁸ m/s</span></li><li><span>d<sub>prop</sub> = <span class="fr"><span>10⁶</span><span>2 × 10⁸</span></span> = 0.005 s = <b>5 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Propagation delay does NOT depend on packet size L or rate R. Only on distance and speed.</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Nodal delay (one hop)</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub></div>
+    <p><b>In simple words:</b> The total delay a packet faces at <b>one router plus the link going out of it</b>. Just add the four delays.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">d<sub>proc</sub></td><td>Processing: check the header and bit errors, choose the output link</td><td>µs (very small)</td><td>µs × 10⁻³ = ms</td></tr><tr><td class="s">d<sub>queue</sub></td><td>Queuing: wait in the buffer for packets ahead</td><td>ms</td><td>packets ahead × L/R</td></tr><tr><td class="s">d<sub>trans</sub></td><td>Transmission delay</td><td>ms</td><td><span class="fr"><span>L</span><span>R</span></span></td></tr><tr><td class="s">d<sub>prop</sub></td><td>Propagation delay</td><td>ms</td><td><span class="fr"><span>d</span><span>s</span></span></td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>d<sub>proc</sub> = 10 µs = 0.01 ms, d<sub>queue</sub> = 0.36 ms</span></li><li><span>d<sub>trans</sub> = 0.12 ms, d<sub>prop</sub> = 5 ms</span></li><li><span>d<sub>nodal</sub> = 0.01 + 0.36 + 0.12 + 5 = <b>5.49 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Add only after putting all four in the SAME unit (all ms).</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Store-and-forward delay (1 packet)</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>end-end</sub> = N × <span class="fr"><span>L</span><span>R</span></span></div>
+    <p><b>In simple words:</b> A router must receive the <b>whole packet</b> before sending it on. So the transmission delay is paid again on <b>every link</b>.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">N</td><td>Number of links from source to destination</td><td>count</td><td>links = routers + 1</td></tr><tr><td class="s">L</td><td>Packet size</td><td>bits</td><td>bytes × 8</td></tr><tr><td class="s">R</td><td>Rate of each link</td><td>bps</td><td>Mbps × 10⁶</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>3 links (2 routers), L = 12,000 bits, R = 2 Mbps</span></li><li><span><span class="fr"><span>L</span><span>R</span></span> = <span class="fr"><span>12,000</span><span>2 × 10⁶</span></span> = 6 ms</span></li><li><span>d = 3 × 6 = <b>18 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> N is the number of LINKS, not routers. 2 routers means 3 links.</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Many packets back to back</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d = (N + P − 1) × <span class="fr"><span>L</span><span>R</span></span></div>
+    <p><b>In simple words:</b> When several packets are sent one after another, they move like a <b>pipeline</b>. The first takes N·L/R; each extra packet arrives just L/R later.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">N</td><td>Number of links</td><td>count</td><td>routers + 1</td></tr><tr><td class="s">P</td><td>Number of packets sent</td><td>count</td><td>-</td></tr><tr><td class="s">L / R</td><td>Transmission delay of one packet</td><td>s</td><td>see above</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>N = 3 links, P = 3 packets, L/R = 6 ms</span></li><li><span>d = (3 + 3 − 1) × 6 = 5 × 6 = <b>30 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Don't multiply N × P × L/R. That would be wrong (90 ms here).</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">End-to-end delay (no queuing)</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>end-end</sub> = N (d<sub>proc</sub> + d<sub>trans</sub> + d<sub>prop</sub>)</div>
+    <p><b>In simple words:</b> If every hop is the same and there is no queue, find the delay of one hop and <b>multiply by the number of links</b>.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">N</td><td>Number of links</td><td>count</td><td>-</td></tr><tr><td class="s">d<sub>proc</sub></td><td>Processing delay per hop</td><td>ms</td><td>-</td></tr><tr><td class="s">d<sub>trans</sub></td><td>L / R per hop</td><td>ms</td><td>-</td></tr><tr><td class="s">d<sub>prop</sub></td><td>d / s per hop</td><td>ms</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>One hop = 0.01 + 0.12 + 5 = 5.13 ms</span></li><li><span>4 links → 4 × 5.13 = <b>20.52 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> If the question gives a queue, add d<sub>queue</sub> inside the bracket too.</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Queuing delay</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>queue</sub> = n × <span class="fr"><span>L</span><span>R</span></span></div>
+    <p><b>In simple words:</b> You must wait while every packet <b>in front of you</b> is transmitted.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">n</td><td>Number of packets already waiting ahead</td><td>count</td><td>-</td></tr><tr><td class="s">L / R</td><td>Time to transmit each of those packets</td><td>s / ms</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>3 packets ahead, each L/R = 0.12 ms</span></li><li><span>d<sub>queue</sub> = 3 × 0.12 = <b>0.36 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Use the packets AHEAD of you, not including your own packet.</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Average queuing delay (burst)</span><span class="pill">Delay</span></div>
+    <div class="fx-f">d<sub>avg</sub> = <span class="fr"><span>(N − 1) L</span><span>2R</span></span></div>
+    <p><b>In simple words:</b> N packets reach an empty queue at the <b>same moment</b>. The 1st waits 0, the 2nd waits L/R, …, the last waits (N − 1)L/R. This is the average of all of them.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">N</td><td>Number of packets arriving together</td><td>count</td><td>-</td></tr><tr><td class="s">L</td><td>Packet size</td><td>bits</td><td>bytes × 8</td></tr><tr><td class="s">R</td><td>Link rate</td><td>bps</td><td>Mbps × 10⁶</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>N = 5, L = 1000 bits, R = 1 Mbps</span></li><li><span>d<sub>avg</sub> = <span class="fr"><span>4 × 1000</span><span>2 × 10⁶</span></span> = 0.002 s = <b>2 ms</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Remember the 2 in the denominator (it is an average).</div>
+  </article>
+  <article class="fx" data-g="delay">
+    <div class="fx-h"><span class="name">Traffic intensity</span><span class="pill">Delay</span></div>
+    <div class="fx-f">I = <span class="fr"><span>L · a</span><span>R</span></span></div>
+    <p><b>In simple words:</b> Compares how fast bits <b>arrive</b> at a router with how fast it can <b>send</b> them. It tells you how bad queuing will be.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">L</td><td>Packet size</td><td>bits</td><td>bytes × 8</td></tr><tr><td class="s">a</td><td>Average arrival rate of packets</td><td>packets per second</td><td>-</td></tr><tr><td class="s">R</td><td>Link rate</td><td>bps</td><td>Mbps × 10⁶</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>L = 1000 bits, a = 800 packets/s, R = 1 Mbps</span></li><li><span>I = <span class="fr"><span>1000 × 800</span><span>10⁶</span></span> = <b>0.8</b> (large but finite delay)</span></li><li><span>If a = 1200 → I = 1.2 &gt; 1 → queue grows forever</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> I &gt; 1 means delay → infinity. I close to 1 means very large delay.</div>
+  </article>
+  <article class="fx" data-g="thr">
+    <div class="fx-h"><span class="name">Throughput (bottleneck)</span><span class="pill">Throughput & sharing</span></div>
+    <div class="fx-f">Throughput = min(R<sub>1</sub>, R<sub>2</sub>, …, R<sub>N</sub>)</div>
+    <p><b>In simple words:</b> The rate at which data actually reaches the receiver. It can never be faster than the <b>slowest link</b> on the path (the bottleneck).</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">R<sub>1</sub> … R<sub>N</sub></td><td>Rate of each link on the path</td><td>bps / Mbps</td><td>-</td></tr><tr><td class="s">min( )</td><td>Take the smallest value</td><td>-</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>Links: 2, 10, 4 Mbps</span></li><li><span>Throughput = min(2, 10, 4) = <b>2 Mbps</b> (first link is the bottleneck)</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> It is the MINIMUM, not the sum or the average.</div>
+  </article>
+  <article class="fx" data-g="thr">
+    <div class="fx-h"><span class="name">File transfer time</span><span class="pill">Throughput & sharing</span></div>
+    <div class="fx-f">T = <span class="fr"><span>F</span><span>Throughput</span></span></div>
+    <p><b>In simple words:</b> Time to send a whole file = file size ÷ the speed you actually get.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">F</td><td>File size</td><td>bits</td><td>MB × 8 × 10⁶</td></tr><tr><td class="s">Throughput</td><td>Bottleneck rate</td><td>bps</td><td>Mbps × 10⁶</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>F = 10 MB = 10 × 8 × 10⁶ = 80 × 10⁶ bits</span></li><li><span>T = <span class="fr"><span>80 × 10⁶</span><span>2 × 10⁶</span></span> = <b>40 s</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> MB is BYTES: multiply by 8 to get bits.</div>
+  </article>
+  <article class="fx" data-g="thr">
+    <div class="fx-h"><span class="name">Shared link</span><span class="pill">Throughput & sharing</span></div>
+    <div class="fx-f">Rate per user = <span class="fr"><span>R</span><span>U</span></span></div>
+    <p><b>In simple words:</b> When U users share one link equally, each user only gets R ÷ U.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">R</td><td>Total rate of the shared link</td><td>bps / Mbps</td><td>-</td></tr><tr><td class="s">U</td><td>Number of users sharing equally</td><td>count</td><td>"5 other users" + you = 6</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>R2 = 10 Mbps shared by 6 users</span></li><li><span>Each = <span class="fr"><span>10</span><span>6</span></span> = 1.67 Mbps → new bottleneck = min(2, 1.67, 4) = <b>1.67 Mbps</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> After sharing, find the bottleneck again: it may move to another link.</div>
+  </article>
+  <article class="fx" data-g="thr">
+    <div class="fx-h"><span class="name">Bandwidth-delay product</span><span class="pill">Throughput & sharing</span></div>
+    <div class="fx-f">BDP = R × d<sub>prop</sub></div>
+    <p><b>In simple words:</b> The maximum number of bits that can be <b>"on the wire"</b> at the same time, like how many cars fit on the motorway.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">R</td><td>Link rate</td><td>bps</td><td>Mbps × 10⁶</td></tr><tr><td class="s">d<sub>prop</sub></td><td>Propagation delay (use RTT for a round trip)</td><td>seconds</td><td>ms × 10⁻³</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>d<sub>prop</sub> = <span class="fr"><span>2 × 10⁷ m</span><span>2.5 × 10⁸ m/s</span></span> = 0.08 s</span></li><li><span>BDP = 2 × 10⁶ × 0.08 = <b>160,000 bits</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Keep d<sub>prop</sub> in seconds, not ms.</div>
+  </article>
+  <article class="fx" data-g="thr">
+    <div class="fx-h"><span class="name">Circuit switching (TDM / FDM)</span><span class="pill">Throughput & sharing</span></div>
+    <div class="fx-f">Rate per circuit = <span class="fr"><span>R</span><span>n</span></span></div>
+    <p><b>In simple words:</b> In circuit switching, the link is split into n fixed slots (TDM) or bands (FDM). Each user gets only one of them, even when silent.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">R</td><td>Total link rate</td><td>bps</td><td>Mbps × 10⁶</td></tr><tr><td class="s">n</td><td>Number of TDM slots / FDM channels</td><td>count</td><td>-</td></tr><tr><td class="s">Setup</td><td>Time to set up the circuit</td><td>s</td><td>ms × 10⁻³</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>Rate = <span class="fr"><span>1.536 Mbps</span><span>24</span></span> = 64 kbps</span></li><li><span>Transfer = <span class="fr"><span>640,000</span><span>64,000</span></span> = 10 s</span></li><li><span>Total = setup + transfer = 0.5 + 10 = <b>10.5 s</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Don't forget to add the setup time.</div>
+  </article>
+  <article class="fx" data-g="link">
+    <div class="fx-h"><span class="name">Stop-and-Wait utilization</span><span class="pill">Flow control & ALOHA</span></div>
+    <div class="fx-f">U = <span class="fr"><span>L</span><span>R × RTT</span></span></div>
+    <p><b>In simple words:</b> How much of the link is actually used. Stop-and-Wait sends one frame and then sits idle waiting for the ACK, so U is usually small.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">L</td><td>Frame size</td><td>bits</td><td>-</td></tr><tr><td class="s">R</td><td>Line rate</td><td>bps</td><td>Mbps × 10⁶</td></tr><tr><td class="s">RTT</td><td>Round-trip time (to the receiver and back)</td><td>seconds</td><td>ms × 10⁻³</td></tr><tr><td class="s">W</td><td>Window size, for sliding window</td><td>frames</td><td>U = W·L ÷ (R·RTT)</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>R × RTT = 10⁶ × 0.02 = 20,000 bits</span></li><li><span>U = <span class="fr"><span>1000</span><span>20,000</span></span> = <b>5%</b></span></li><li><span>Window of 15 frames: <span class="fr"><span>15 × 1000</span><span>20,000</span></span> = <b>75%</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Utilization can never be more than 100%.</div>
+  </article>
+  <article class="fx" data-g="link">
+    <div class="fx-h"><span class="name">Pure ALOHA throughput</span><span class="pill">Flow control & ALOHA</span></div>
+    <div class="fx-f">S = G · e<sup>−2G</sup></div>
+    <p><b>In simple words:</b> Stations send <b>any time</b>. A frame is safe only if no other frame starts within 2 frame times, so throughput is low.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">S</td><td>Throughput: fraction of frames that succeed</td><td>0–1 (or %)</td><td>-</td></tr><tr><td class="s">G</td><td>Average frames generated per frame time (load)</td><td>-</td><td>G = frames/s × T<sub>fr</sub></td></tr><tr><td class="s">T<sub>fr</sub></td><td>Frame transmission time</td><td>s</td><td><span class="fr"><span>frame bits</span><span>channel rate</span></span></td></tr><tr><td class="s">e</td><td>Math constant ≈ 2.718</td><td>-</td><td>e<sup>−1</sup> = 0.368, e<sup>−2</sup> = 0.135</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>T<sub>fr</sub> = <span class="fr"><span>200 bits</span><span>200 kbps</span></span> = 1 ms; 1000 frames/s → G = 1</span></li><li><span>S = 1 × e<sup>−2</sup> = 0.135 = <b>13.5%</b> → 135 frames/s succeed</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Max is 18.4% at G = 0.5. Vulnerable time = 2 × T<sub>fr</sub>.</div>
+  </article>
+  <article class="fx" data-g="link">
+    <div class="fx-h"><span class="name">Slotted ALOHA throughput</span><span class="pill">Flow control & ALOHA</span></div>
+    <div class="fx-f">S = G · e<sup>−G</sup></div>
+    <p><b>In simple words:</b> Stations send only at the <b>start of a time slot</b>, so the risky window is halved and throughput doubles.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">S</td><td>Fraction of frames that succeed</td><td>0–1 (or %)</td><td>-</td></tr><tr><td class="s">G</td><td>Frames generated per slot (frame time)</td><td>-</td><td>frames/s × T<sub>fr</sub></td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>G = 1</span></li><li><span>S = 1 × e<sup>−1</sup> = 0.368 = <b>36.8%</b> → 368 frames/s succeed</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Max is 36.8% at G = 1. Vulnerable time = T<sub>fr</sub>.</div>
+  </article>
+  <article class="fx" data-g="err">
+    <div class="fx-h"><span class="name">CRC: zeros to append</span><span class="pill">Error detection</span></div>
+    <div class="fx-f">zeros = k − 1</div>
+    <p><b>In simple words:</b> Before dividing, add zeros to the end of the data. The number of zeros is one less than the number of divisor bits.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">k</td><td>Number of bits in the divisor (generator)</td><td>bits</td><td>1011 → k = 4</td></tr><tr><td class="s">Remainder</td><td>Result of modulo-2 (XOR) division</td><td>k − 1 bits</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>Data 110101, divisor 1011 → k = 4 → append 3 zeros → 110101000</span></li><li><span>Remainder = 111 → codeword = <b>110101111</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> At the receiver, do NOT append zeros. Divide the codeword directly; remainder 0 = no error.</div>
+  </article>
+  <article class="fx" data-g="err">
+    <div class="fx-h"><span class="name">Hamming: number of parity bits</span><span class="pill">Error detection</span></div>
+    <div class="fx-f">2<sup>r</sup> ≥ m + r + 1</div>
+    <p><b>In simple words:</b> Find the smallest r that makes this true. Parity bits go at positions 1, 2, 4, 8 … (powers of 2).</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">m</td><td>Number of data bits</td><td>bits</td><td>-</td></tr><tr><td class="s">r</td><td>Number of parity (redundant) bits</td><td>bits</td><td>try r = 1, 2, 3 …</td></tr><tr><td class="s">m + r</td><td>Total code length</td><td>bits</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>m = 11: try r = 4 → 2⁴ = 16 ≥ 11 + 4 + 1 = 16 ✓</span></li><li><span>So <b>r = 4</b>, code length = 15 bits</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> For m = 4: r = 3 (7-bit code). For m = 11: r = 4 (15-bit code).</div>
+  </article>
+  <article class="fx" data-g="err">
+    <div class="fx-h"><span class="name">Hamming distance rule</span><span class="pill">Error detection</span></div>
+    <div class="fx-f">detect: d<sub>min</sub> = s + 1 &nbsp; · &nbsp; correct: d<sub>min</sub> = 2t + 1</div>
+    <p><b>In simple words:</b> The more different the codewords are from each other, the more errors we can catch or fix.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">d<sub>min</sub></td><td>Minimum Hamming distance (fewest differing bits between any two codewords)</td><td>bits</td><td>-</td></tr><tr><td class="s">s</td><td>Number of errors to detect</td><td>bits</td><td>-</td></tr><tr><td class="s">t</td><td>Number of errors to correct</td><td>bits</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>To correct t = 1 error → d<sub>min</sub> = 2(1) + 1 = <b>3</b></span></li><li><span>To detect s = 2 errors → d<sub>min</sub> = 2 + 1 = <b>3</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Hamming distance of 01101 and 01011 = 2 (positions 3 and 4 differ).</div>
+  </article>
+  <article class="fx" data-g="addr">
+    <div class="fx-h"><span class="name">Usable hosts</span><span class="pill">Addressing & topology</span></div>
+    <div class="fx-f">Hosts = 2<sup>h</sup> − 2</div>
+    <p><b>In simple words:</b> Count the host bits and raise 2 to that power. Subtract 2 because the first address is the network address and the last is the broadcast.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">h</td><td>Number of host bits</td><td>bits</td><td>h = 32 − prefix</td></tr><tr><td class="s">− 2</td><td>Network address (host all 0s) + broadcast (host all 1s)</td><td>-</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>Class C (/24): h = 8 → 2⁸ − 2 = <b>254</b></span></li><li><span>/26: h = 32 − 26 = 6 → 2⁶ − 2 = <b>62</b></span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Class A h = 24, Class B h = 16, Class C h = 8.</div>
+  </article>
+  <article class="fx" data-g="addr">
+    <div class="fx-h"><span class="name">Mesh topology links</span><span class="pill">Addressing & topology</span></div>
+    <div class="fx-f">Links = <span class="fr"><span>n (n − 1)</span><span>2</span></span></div>
+    <p><b>In simple words:</b> In a full mesh every device connects to every other device by its own cable.</p>
+    <div class="tbl"><table class="sym"><tr><th>Symbol</th><th>Means</th><th>Unit</th><th>Convert / note</th></tr><tr><td class="s">n</td><td>Number of devices</td><td>count</td><td>-</td></tr><tr><td class="s">n − 1</td><td>Ports (I/O) needed on each device</td><td>count</td><td>-</td></tr></table></div>
+    <div class="fx-ex"><span class="lbl2">Worked example</span><ol class="steps"><li><span>n = 6 → <span class="fr"><span>6 × 5</span><span>2</span></span> = <b>15 cables</b></span></li><li><span>Each device needs 6 − 1 = 5 ports</span></li></ol></div>
+    <div class="tip"><b>Watch out:</b> Don't forget to divide by 2. Each cable is shared by two devices.</div>
+  </article>
+  </div>
+</section>
+
+<!-- ===================== CALCULATORS ===================== -->
+<section id="calc">
+  <div class="sh"><div><div class="kick">Toolkit</div><h2>Calculators: check your own answers</h2></div></div>
+  <p class="muted">Solve on paper first, then type your values here to check. They show the working, not just the answer.</p>
+  <div class="cards wide">
+    <div class="card calc"><h3>Delay calculator</h3>
+      <div class="fields">
+        <label>Packet L (bytes)<input id="dL" value="1500" inputmode="decimal"></label>
+        <label>Rate R (Mbps)<input id="dR" value="100" inputmode="decimal"></label>
+        <label>Distance (km)<input id="dD" value="1000" inputmode="decimal"></label>
+        <label>Speed (×10⁸ m/s)<input id="dS" value="2" inputmode="decimal"></label>
+        <label>Links N<input id="dN" value="4" inputmode="numeric"></label>
+        <label>d<sub>proc</sub> (µs)<input id="dP" value="10" inputmode="decimal"></label>
+        <label>Packets in queue<input id="dQ" value="3" inputmode="numeric"></label>
+      </div>
+      <div class="out" id="dOut"></div></div>
+
+    <div class="card calc"><h3>Throughput &amp; file time</h3>
+      <div class="fields">
+        <label style="grid-column:span 2">Link rates (Mbps, commas)<input id="tR" value="2, 10, 4"></label>
+        <label>File (MB)<input id="tF" value="10" inputmode="decimal"></label>
+        <label>Users sharing a link<input id="tU" value="1" inputmode="numeric"></label>
+      </div>
+      <p class="small muted">"Users" splits <b>every</b> link equally. Leave it at 1 for normal questions.</p>
+      <div class="out" id="tOut"></div></div>
+
+    <div class="card calc"><h3>CRC calculator</h3>
+      <div class="fields">
+        <label>Dataword<input id="cD" value="110101"></label>
+        <label>Divisor (generator)<input id="cG" value="1011"></label>
+        <label>Received codeword (check)<input id="cR" value="110101001"></label>
+      </div>
+      <div class="out" id="cOut"></div></div>
+
+    <div class="card calc"><h3>Hamming code calculator (even parity)</h3>
+      <div class="fields">
+        <label>Data bits<input id="hD" value="10110101101"></label>
+        <label>Received code (check)<input id="hR" value="101101001011101"></label>
+      </div>
+      <div class="out" id="hOut"></div></div>
+
+    <div class="card calc"><h3>IP address: class, network, broadcast</h3>
+      <div class="fields">
+        <label style="grid-column:span 2">IP (add /prefix for classless)<input id="iA" value="172.16.45.10"></label>
+      </div>
+      <div class="out" id="iOut"></div></div>
+
+    <div class="card calc"><h3>ALOHA throughput</h3>
+      <div class="fields">
+        <label>Frame size (bits)<input id="aF" value="200" inputmode="numeric"></label>
+        <label>Channel (kbps)<input id="aC" value="200" inputmode="decimal"></label>
+        <label>Frames per second<input id="aN" value="1000" inputmode="decimal"></label>
+      </div>
+      <div class="out" id="aOut"></div></div>
+  </div>
+</section>
+
+<!-- ===================== W1 ===================== -->
+<section id="w1">
+  <div class="sh"><div><div class="kick">Week 1</div><h2>Network basics</h2></div><button class="done-btn" data-done="w1" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>What is a network?</h3>
+      <p>Two or more connected devices that <b>share data and resources</b> using common rules.</p>
+      <p><b>5 components of data communication:</b></p>
+      <ol><li><b>Message</b>: the data (text, image, video)</li><li><b>Sender</b>: device that sends</li><li><b>Receiver</b>: device that receives</li><li><b>Medium</b>: path (cable, air)</li><li><b>Protocol</b>: the rules</li></ol></div>
+    <div class="card"><h3>Protocol</h3>
+      <p>A <b>set of rules</b> that defines what is sent, how, and when.</p>
+      <p><b>3 elements:</b> <b>Syntax</b> (format of data), <b>Semantics</b> (meaning of each part), <b>Timing</b> (when and how fast to send).</p>
+      <div class="tbl"><table>
+        <tr><td><b>HTTP</b></td><td>Web pages</td></tr>
+        <tr><td><b>DNS</b></td><td>Name → IP address</td></tr>
+        <tr><td><b>SMTP</b></td><td>Sending email</td></tr>
+        <tr><td><b>FTP</b></td><td>File transfer</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Data flow (direction)</h3>
+      <div class="tbl"><table>
+        <tr><th>Mode</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>Simplex</td><td>One way only</td><td>Keyboard, TV</td></tr>
+        <tr><td>Half-duplex</td><td>Both ways, one at a time</td><td>Walkie-talkie</td></tr>
+        <tr><td>Full-duplex</td><td>Both ways, same time</td><td>Phone call</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Types of networks</h3>
+      <div class="tbl"><table>
+        <tr><th>Type</th><th>Area</th><th>Example</th></tr>
+        <tr><td>PAN</td><td>Around one person</td><td>Bluetooth earbuds</td></tr>
+        <tr><td>LAN</td><td>Building / campus</td><td>UMT computer lab</td></tr>
+        <tr><td>MAN</td><td>A city</td><td>City cable network</td></tr>
+        <tr><td>WAN</td><td>Countries / world</td><td>The Internet</td></tr>
+      </table></div>
+      <div class="remember"><b>Remember:</b> LAN is usually privately owned and fast. A WAN connects distant LANs.</div></div>
+    <div class="card"><h3>Topologies</h3>
+      <div class="tbl"><table>
+        <tr><th>Type</th><th>Good</th><th>Bad</th></tr>
+        <tr><td><b>Bus</b>: one main cable</td><td>Cheap, less cable</td><td>Cable break = all down</td></tr>
+        <tr><td><b>Star</b>: central switch/hub</td><td>Easy to add, easy to find faults</td><td>Centre fails = all down</td></tr>
+        <tr><td><b>Ring</b>: circle, token</td><td>No collisions</td><td>One break stops the ring</td></tr>
+        <tr><td><b>Mesh</b>: all to all</td><td>Most reliable</td><td>Too much cable, costly</td></tr>
+      </table></div>
+      <p class="eq">Mesh cables =<span class="fr"><span>n (n − 1)</span><span>2</span></span>, ports per device = n − 1</p></div>
+    <div class="card"><h3>Client-Server vs Peer-to-Peer</h3>
+      <div class="tbl"><table>
+        <tr><th></th><th>Client-Server</th><th>P2P</th></tr>
+        <tr><td>Control</td><td>Central server</td><td>All equal</td></tr>
+        <tr><td>Security</td><td>Better</td><td>Weaker</td></tr>
+        <tr><td>Cost</td><td>Costly</td><td>Cheap</td></tr>
+        <tr><td>Best for</td><td>Big organisations</td><td>Home / small office</td></tr>
+      </table></div>
+      <p><b>Transmission types:</b> Unicast (one → one), Multicast (one → group), Broadcast (one → all).</p></div>
+  </div>
+</section>
+
+<!-- ===================== W2 ===================== -->
+<section id="w2">
+  <div class="sh"><div><div class="kick">Week 2 · ★★★</div><h2>OSI &amp; TCP/IP models</h2></div><button class="done-btn" data-done="w2" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card span"><h3>The 7 OSI layers</h3>
+      <div class="tbl"><table>
+        <tr><th class="c">#</th><th>Layer</th><th>Job in simple words</th><th>Data unit</th><th>Address</th><th>Protocols / devices</th></tr>
+        <tr><td class="c">7</td><td><b>Application</b></td><td>Gives network services to apps used by people</td><td>Data</td><td>-</td><td>HTTP, DNS, SMTP, FTP</td></tr>
+        <tr><td class="c">6</td><td><b>Presentation</b></td><td>Translation (format), <b>encryption</b>, compression</td><td>Data</td><td>-</td><td>SSL/TLS, JPEG, ASCII</td></tr>
+        <tr><td class="c">5</td><td><b>Session</b></td><td>Starts, manages and ends the session; sync points</td><td>Data</td><td>-</td><td>RPC, NetBIOS</td></tr>
+        <tr><td class="c">4</td><td><b>Transport</b></td><td>Process-to-process delivery, <b>ports</b>, segmentation, reliability, flow control</td><td>Segment</td><td>Port</td><td>TCP, UDP</td></tr>
+        <tr><td class="c">3</td><td><b>Network</b></td><td>Host-to-host across networks, <b>IP addressing, routing</b></td><td>Packet</td><td>IP</td><td>IP, ICMP · <b>Router</b></td></tr>
+        <tr><td class="c">2</td><td><b>Data Link</b></td><td>Hop-to-hop, framing, <b>MAC</b>, error detection, access control</td><td>Frame</td><td>MAC</td><td>Ethernet, Wi-Fi · <b>Switch</b>, bridge</td></tr>
+        <tr><td class="c">1</td><td><b>Physical</b></td><td>Sends <b>bits</b> as signals (electric, light, radio); cables, connectors</td><td>Bits</td><td>-</td><td>Cables · <b>Hub</b>, repeater</td></tr>
+      </table></div>
+      <div class="remember"><b>Remember (7 → 1):</b> <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</div></div>
+    <div class="card"><h3>TCP/IP model and mapping</h3>
+      <div class="tbl"><table>
+        <tr><th>OSI</th><th>TCP/IP</th></tr>
+        <tr><td>Application<br>Presentation<br>Session</td><td><b>Application</b> (HTTP, DNS, SMTP)</td></tr>
+        <tr><td>Transport</td><td><b>Transport</b> (TCP, UDP)</td></tr>
+        <tr><td>Network</td><td><b>Internet</b> (IP)</td></tr>
+        <tr><td>Data Link<br>Physical</td><td><b>Network Access</b> (Ethernet, Wi-Fi)</td></tr>
+      </table></div>
+      <p class="small muted">Kurose uses 5 layers: Application, Transport, Network, Link, Physical.</p></div>
+    <div class="card"><h3>OSI vs TCP/IP</h3>
+      <div class="tbl"><table>
+        <tr><th>OSI</th><th>TCP/IP</th></tr>
+        <tr><td>7 layers</td><td>4 layers</td></tr>
+        <tr><td>Reference / teaching model</td><td>Practical model the Internet uses</td></tr>
+        <tr><td>Model made first, then protocols</td><td>Protocols made first, then model</td></tr>
+        <tr><td>Separate Session &amp; Presentation</td><td>Merged into Application</td></tr>
+        <tr><td>Clear split: service, interface, protocol</td><td>Not so clear</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Encapsulation</h3>
+      <p>Going <b>down</b> at the sender, each layer <b>adds its header</b>. Going <b>up</b> at the receiver, each layer removes it (<b>decapsulation</b>).</p>
+      <div class="flow">
+        <div class="r"><span class="lab">Application</span><span class="bx"><span class="dc">Data</span></span></div>
+        <div class="r"><span class="lab">Transport</span><span class="bx"><span class="h1c">TCP hdr (ports)</span><span class="dc">Data</span></span> <span class="muted">Segment</span></div>
+        <div class="r"><span class="lab">Network</span><span class="bx"><span class="h2c">IP hdr</span><span class="h1c">TCP</span><span class="dc">Data</span></span> <span class="muted">Packet</span></div>
+        <div class="r"><span class="lab">Data Link</span><span class="bx"><span class="h3c">MAC hdr</span><span class="h2c">IP</span><span class="h1c">TCP</span><span class="dc">Data</span><span class="h3c">CRC</span></span> <span class="muted">Frame</span></div>
+        <div class="r"><span class="lab">Physical</span><span class="bx"><span class="h4c">0101101001…</span></span> <span class="muted">Bits</span></div>
+      </div></div>
+    <div class="card"><h3>Why use layered models?</h3>
+      <ul>
+        <li>Break a big complex job into <b>small parts</b></li>
+        <li>Each layer has <b>one responsibility</b></li>
+        <li>A <b>common language</b> for all vendors and devices</li>
+        <li>Change one layer without changing the others</li>
+        <li>Easier <b>troubleshooting</b></li>
+      </ul>
+      <div class="tip"><b>Troubleshoot "Wi-Fi connected, no internet":</b> Physical/Link (right access point?) → Internet (IP address, gateway?) → Application (DNS, browser?)</div></div>
+  </div>
+</section>
+
+<!-- ===================== W3 ===================== -->
+<section id="w3">
+  <div class="sh"><div><div class="kick">Week 3 · Kurose Ch 1</div><h2>Network edge, core and switching</h2></div><button class="done-btn" data-done="w3" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>What is the Internet?</h3>
+      <ul>
+        <li>Billions of connected devices = <b>hosts / end systems</b></li>
+        <li>Connected by <b>communication links</b> (fiber, copper, radio) and <b>packet switches</b> (routers, switches)</li>
+        <li>A <b>"network of networks"</b> of interconnected ISPs</li>
+        <li>Runs on <b>protocols</b> (TCP, IP, HTTP) and <b>standards</b> (RFCs by IETF)</li>
+      </ul></div>
+    <div class="card"><h3>Network edge: access networks</h3>
+      <p>Hosts + the network that connects them to the <b>first (edge) router</b>.</p>
+      <div class="tbl"><table>
+        <tr><td><b>DSL</b></td><td>Uses the telephone line (FDM for voice + data)</td></tr>
+        <tr><td><b>Cable</b></td><td>Cable TV line (HFC), <b>shared</b> by homes</td></tr>
+        <tr><td><b>FTTH</b></td><td>Fiber to the home, very fast</td></tr>
+        <tr><td><b>Ethernet</b></td><td>Wired LAN in offices / universities</td></tr>
+        <tr><td><b>Wi-Fi</b></td><td>Wireless LAN, short range</td></tr>
+        <tr><td><b>4G / 5G</b></td><td>Cellular, wide area</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Network core: packet switching</h3>
+      <ul>
+        <li>Message is broken into <b>packets</b> of L bits</li>
+        <li><b>Store-and-forward:</b> a router must receive the <b>whole packet</b> before it sends it on</li>
+        <li>If packets come faster than the link can send, they wait in a <b>queue</b>; if the buffer is full → <b>packet loss</b></li>
+      </ul>
+      <p><b>Two key router functions:</b></p>
+      <ul><li><b>Routing</b>: decide the full path (global, routing algorithms)</li><li><b>Forwarding</b>: move a packet from input to the right output (local, forwarding table)</li></ul></div>
+    <div class="card"><h3>Circuit switching</h3>
+      <ul>
+        <li>A <b>dedicated path</b> is reserved before sending (like an old telephone call)</li>
+        <li>Resources stay reserved even when silent</li>
+        <li><b>FDM</b>: each circuit gets its own <b>frequency band</b></li>
+        <li><b>TDM</b>: each circuit gets its own <b>time slot</b></li>
+      </ul></div>
+    <div class="card"><h3>Packet vs circuit switching</h3>
+      <div class="tbl"><table>
+        <tr><th></th><th>Packet</th><th>Circuit</th></tr>
+        <tr><td>Path</td><td>Not reserved</td><td>Reserved first</td></tr>
+        <tr><td>Setup</td><td>None</td><td>Call setup</td></tr>
+        <tr><td>Sharing</td><td>On demand</td><td>Fixed share</td></tr>
+        <tr><td>Users</td><td><b>More</b></td><td>Fewer</td></tr>
+        <tr><td>Delay</td><td>Variable (queues)</td><td>Constant</td></tr>
+        <tr><td>Loss</td><td>Possible</td><td>No</td></tr>
+        <tr><td>Best for</td><td>Bursty data</td><td>Voice / video calls</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Internet structure</h3>
+      <ul>
+        <li><b>Access ISP</b> (your PTCL / Nayatel) → <b>Regional ISP</b> → <b>Tier-1 ISP</b> (global backbone)</li>
+        <li><b>Peering</b>: two ISPs connect directly, free of charge</li>
+        <li><b>IXP</b> (Internet Exchange Point): where many ISPs meet</li>
+        <li><b>Content provider networks</b> (Google, Facebook) run their own private networks</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ===================== W4 ===================== -->
+<section id="w4">
+  <div class="sh"><div><div class="kick">Week 4 · ★★★</div><h2>Delay, loss, throughput and physical media</h2></div><button class="done-btn" data-done="w4" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>4 types of nodal delay</h3>
+      <div class="tbl"><table>
+        <tr><th>Delay</th><th>What happens</th><th>Size</th></tr>
+        <tr><td><b>Processing</b></td><td>Check bit errors, read the header, choose the output link</td><td>µs</td></tr>
+        <tr><td><b>Queuing</b></td><td>Wait in the buffer for your turn</td><td>Depends on traffic</td></tr>
+        <tr><td><b>Transmission</b></td><td>Push all bits onto the link <span class="fr"><span>L</span><span>R</span></span></td><td>µs–ms</td></tr>
+        <tr><td><b>Propagation</b></td><td>Bit travels along the wire <span class="fr"><span>d</span><span>s</span></span></td><td>µs–100s ms</td></tr>
+      </table></div>
+      <p class="eq">d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub></p></div>
+    <div class="card"><h3>Transmission vs propagation</h3>
+      <p><b>Toll-plaza example:</b> cars = bits, a group of 10 cars = a packet.</p>
+      <ul>
+        <li>Toll booth servicing all 10 cars = <b>transmission delay</b> (depends on packet size and booth speed)</li>
+        <li>Driving on the motorway to the next booth = <b>propagation delay</b> (depends on distance and speed)</li>
+      </ul>
+      <div class="remember"><b>Remember:</b> Transmission depends on <b>L and R</b>. Propagation depends on <b>d and s</b>. They are not related.</div></div>
+    <div class="card"><h3>Queuing &amp; packet loss</h3>
+      <p class="eq">Traffic intensity I =<span class="fr"><span>L · a</span><span>R</span></span></p>
+      <ul>
+        <li>I ≈ 0: small delay</li>
+        <li>I → 1: delay becomes very large</li>
+        <li>I &gt; 1: more work arrives than can be served → delay <b>infinite</b></li>
+      </ul>
+      <p><b>Packet loss:</b> the buffer (queue) has limited space. When it is full, new packets are <b>dropped</b>. They may be resent by the previous node or the source.</p></div>
+    <div class="card"><h3>Throughput</h3>
+      <p><b>Throughput</b> = rate (bits/sec) at which data actually reaches the receiver.</p>
+      <ul><li><b>Instantaneous</b>: rate at one moment</li><li><b>Average</b>: over a long time</li></ul>
+      <p>End-to-end throughput = <b>min(R<sub>1</sub>, R<sub>2</sub>, …)</b>. The slowest link is the <b>bottleneck</b>.</p>
+      <div class="remember"><b>Example:</b> server link 2 Mbps, client link 1 Mbps → throughput = 1 Mbps.</div></div>
+    <div class="card"><h3>Guided media (wired)</h3>
+      <div class="tbl"><table>
+        <tr><th>Media</th><th>Points</th></tr>
+        <tr><td><b>Twisted pair</b></td><td>Two copper wires twisted to cut noise. UTP/STP, Cat5/Cat6. Cheap. LAN and telephone.</td></tr>
+        <tr><td><b>Coaxial</b></td><td>Copper core + metal shield. Better noise protection. Cable TV.</td></tr>
+        <tr><td><b>Fiber optic</b></td><td>Data as <b>light</b>. Fastest, long distance, no electrical noise, costly. Undersea cables.</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Unguided media (wireless)</h3>
+      <div class="tbl"><table>
+        <tr><th>Media</th><th>Points</th></tr>
+        <tr><td><b>Radio waves</b></td><td>All directions, pass through walls. AM/FM, Wi-Fi.</td></tr>
+        <tr><td><b>Microwaves</b></td><td>One direction, line of sight. Satellite, cellular towers.</td></tr>
+        <tr><td><b>Infrared</b></td><td>Very short range, can't pass walls. TV remote.</td></tr>
+      </table></div>
+      <p><b>Repeater</b> regenerates a weak signal. <b>Hub</b> = multiport repeater. Both are Layer 1.</p></div>
+  </div>
+</section>
+
+<!-- ===================== W5 ===================== -->
+<section id="w5">
+  <div class="sh"><div><div class="kick">Week 5</div><h2>Wireless, Wi-Fi and cellular</h2></div><button class="done-btn" data-done="w5" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Elements of a wireless network</h3>
+      <ul>
+        <li><b>Wireless hosts</b>: laptops, phones</li>
+        <li><b>Base station / access point</b>: connects wireless hosts to the wired network (cell tower, Wi-Fi AP)</li>
+        <li><b>Wireless link</b>: the radio connection</li>
+      </ul>
+      <p><b>Infrastructure mode</b>: hosts go through a base station. <b>Ad hoc mode</b>: no base station, devices talk directly.</p>
+      <p><b>Handoff</b>: moving from one base station to another while staying connected.</p></div>
+    <div class="card"><h3>Wireless link problems</h3>
+      <ul>
+        <li><b>Path loss:</b> signal gets weaker with distance and through walls</li>
+        <li><b>Interference:</b> other devices on the same frequency (microwave oven, other Wi-Fi)</li>
+        <li><b>Multipath:</b> signal bounces off walls and arrives at slightly different times</li>
+        <li><b>Hidden terminal:</b> A and C both reach B but can't hear each other, so they collide at B</li>
+      </ul>
+      <div class="remember"><b>Remember:</b> higher SNR (signal-to-noise ratio) = fewer bit errors.</div></div>
+    <div class="card"><h3>Wi-Fi standards (IEEE 802.11)</h3>
+      <div class="tbl"><table>
+        <tr><th>Standard</th><th>Band</th><th>Max speed</th></tr>
+        <tr><td>802.11b</td><td>2.4 GHz</td><td>11 Mbps</td></tr>
+        <tr><td>802.11a</td><td>5 GHz</td><td>54 Mbps</td></tr>
+        <tr><td>802.11g</td><td>2.4 GHz</td><td>54 Mbps</td></tr>
+        <tr><td>802.11n (Wi-Fi 4)</td><td>2.4 / 5 GHz</td><td>600 Mbps</td></tr>
+        <tr><td>802.11ac (Wi-Fi 5)</td><td>5 GHz</td><td>~3.5 Gbps</td></tr>
+        <tr><td>802.11ax (Wi-Fi 6)</td><td>2.4 / 5 (6) GHz</td><td>~9.6 Gbps</td></tr>
+      </table></div>
+      <p class="small muted">2.4 GHz = longer range, slower. 5 GHz = faster, shorter range. Wi-Fi uses <b>CSMA/CA</b>.</p></div>
+    <div class="card"><h3>Cellular generations</h3>
+      <div class="tbl"><table>
+        <tr><th>Gen</th><th>Main feature</th></tr>
+        <tr><td>1G</td><td>Analog voice only</td></tr>
+        <tr><td>2G</td><td>Digital voice + SMS (GSM)</td></tr>
+        <tr><td>3G</td><td>Mobile internet, video calls</td></tr>
+        <tr><td>4G</td><td>LTE, all-IP, fast broadband</td></tr>
+        <tr><td>5G</td><td>Very high speed, very low delay, IoT</td></tr>
+      </table></div>
+      <p>The area is divided into <b>cells</b>. Each cell has a base station (tower). Nearby cells use different frequencies.</p></div>
+  </div>
+</section>
+
+<!-- ===================== W6 ===================== -->
+<section id="w6">
+  <div class="sh"><div><div class="kick">Week 6</div><h2>Data link layer and multiple access</h2></div><button class="done-btn" data-done="w6" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Data link layer duties</h3>
+      <ul>
+        <li><b>Framing</b>: put packets into frames</li>
+        <li><b>Physical addressing</b>: MAC address of sender and next hop</li>
+        <li><b>Flow control</b>: don't overwhelm the receiver</li>
+        <li><b>Error control</b>: detect / correct errors (CRC)</li>
+        <li><b>Access control</b>: who uses the shared medium and when</li>
+      </ul>
+      <p>Works <b>hop-to-hop</b>. Devices: <b>switch, bridge</b>, NIC.</p></div>
+    <div class="card"><h3>Sublayers + header and trailer</h3>
+      <p><b>LLC</b> (Logical Link Control): flow and error control.<br><b>MAC</b> (Media Access Control): sharing the medium.</p>
+      <div class="flow"><div class="r"><span class="bx"><span class="h3c">Header: src MAC, dest MAC, type</span><span class="dc">Data (IP packet)</span><span class="h3c">Trailer: CRC</span></span></div></div>
+      <p><b>Header</b> = addressing + control. <b>Trailer</b> = error detection bits (FCS/CRC).</p></div>
+    <div class="card"><h3>Multiple access protocols</h3>
+      <div class="tbl"><table>
+        <tr><th>Random access</th><th>Controlled</th><th>Channelization</th></tr>
+        <tr><td>ALOHA<br>Slotted ALOHA<br>CSMA<br>CSMA/CD<br>CSMA/CA</td><td>Reservation<br>Polling<br>Token passing</td><td>FDMA<br>TDMA<br>CDMA</td></tr>
+        <tr><td><b>Collisions possible</b></td><td>No collision</td><td>No collision</td></tr>
+      </table></div></div>
+    <div class="card"><h3>ALOHA</h3>
+      <p><b>Pure ALOHA:</b> send any time. If there is no ACK (collision), wait a random time and resend.</p>
+      <p class="eq">S = G · e<sup>−2G</sup> · max <b>18.4%</b> at G = ½ · vulnerable time = 2 T<sub>fr</sub></p>
+      <p><b>Slotted ALOHA:</b> time is divided into slots; send only at the start of a slot.</p>
+      <p class="eq">S = G · e<sup>−G</sup> · max <b>36.8%</b> at G = 1 · vulnerable time = T<sub>fr</sub></p>
+      <p class="small muted">G = average frames generated per frame time.</p></div>
+    <div class="card"><h3>CSMA: listen before talk</h3>
+      <p>Sense the channel first; send only if it is free. Collisions can still happen because of propagation delay.</p>
+      <div class="tbl"><table>
+        <tr><td><b>1-persistent</b></td><td>Free → send at once. Busy → keep sensing.</td></tr>
+        <tr><td><b>Non-persistent</b></td><td>Busy → wait a random time, then sense again.</td></tr>
+        <tr><td><b>p-persistent</b></td><td>Free → send with probability p, else wait for the next slot.</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Controlled access &amp; channelization</h3>
+      <ul>
+        <li><b>Reservation:</b> a station reserves a slot before sending</li>
+        <li><b>Polling:</b> the primary station asks each station in turn "any data?"</li>
+        <li><b>Token passing:</b> only the station holding the token can send</li>
+        <li><b>FDMA:</b> each station gets its own frequency band</li>
+        <li><b>TDMA:</b> each station gets its own time slot</li>
+        <li><b>CDMA:</b> all share time and frequency, but each has its own <b>code</b></li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ===================== W7 ===================== -->
+<section id="w7">
+  <div class="sh"><div><div class="kick">Week 7 · ★★★</div><h2>CSMA/CD, CSMA/CA and error detection</h2></div><button class="done-btn" data-done="w7" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>CSMA/CD vs CSMA/CA</h3>
+      <div class="tbl"><table>
+        <tr><th></th><th>CSMA/CD</th><th>CSMA/CA</th></tr>
+        <tr><td>Full form</td><td>Collision <b>Detection</b></td><td>Collision <b>Avoidance</b></td></tr>
+        <tr><td>Used in</td><td>Wired, shared half-duplex Ethernet</td><td>Wireless LAN (802.11)</td></tr>
+        <tr><td>Steps</td><td>Listen → send → keep monitoring → collision → stop + <b>jam signal</b> → random backoff → retry</td><td>Listen → free → wait IFS + random backoff → send → wait for <b>ACK</b></td></tr>
+        <tr><td>After failure</td><td>Detects it at once, backs off (binary exponential), resends</td><td><b>No ACK</b> = assume failure → bigger contention window → resend</td></tr>
+      </table></div>
+      <p class="small muted">Wireless uses CA because a device can't hear collisions while sending, and hidden terminals exist. <b>RTS/CTS</b> helps with hidden terminals. Modern full-duplex switched Ethernet doesn't need CSMA/CD.</p></div>
+    <div class="card"><h3>Errors &amp; redundancy</h3>
+      <ul>
+        <li><b>Single-bit error:</b> only 1 bit changes</li>
+        <li><b>Burst error:</b> 2 or more bits change (more common)</li>
+        <li>To find errors we add <b>redundant bits</b></li>
+        <li><b>Detection:</b> only finds the error → discard and resend</li>
+        <li><b>Correction:</b> finds <b>and fixes</b> it (needs more bits)</li>
+      </ul></div>
+    <div class="card"><h3>Parity check</h3>
+      <p><b>Even parity:</b> add 1 bit so the total number of 1s is even. 1011001 → four 1s → parity 0 → <span class="mono">1011001<b>0</b></span></p>
+      <p><b>1D parity</b> detects any <b>odd</b> number of errors (single-bit).</p>
+      <p><b>2D parity</b> adds a parity bit for every row <b>and</b> column. It detects all 1-, 2- and 3-bit errors and can <b>correct</b> a single-bit error.</p></div>
+    <div class="card"><h3>Checksum</h3>
+      <ol>
+        <li>Split data into k-bit sections</li>
+        <li>Add them (1's complement: wrap the carry around)</li>
+        <li><b>Complement</b> the sum = checksum, and send it with the data</li>
+        <li>Receiver adds everything incl. the checksum and complements it. <b>All 0s = OK</b></li>
+      </ol>
+      <p class="small muted">Used in IP, TCP, UDP.</p></div>
+    <div class="card"><h3>CRC (Cyclic Redundancy Check)</h3>
+      <ol>
+        <li>Divisor has k bits → append <b>k − 1 zeros</b> to the data</li>
+        <li>Divide with <b>modulo-2</b> (XOR, no carry)</li>
+        <li>Remainder = CRC → replace the zeros with it</li>
+        <li>Receiver divides the codeword: <b>remainder 0 = no error</b></li>
+      </ol>
+      <p>Detects <b>burst errors</b>. Used in Ethernet, Wi-Fi, ZIP, CDs. Easy in hardware.</p>
+      <p class="small muted">Polynomial form: 1011 = x³ + x + 1.</p></div>
+    <div class="card"><h3>Hamming code</h3>
+      <ul>
+        <li>Parity bits go at positions <b>1, 2, 4, 8 …</b> (powers of 2)</li>
+        <li>Data fills the other positions</li>
+        <li>P1 checks 1, 3, 5, 7, 9 … · P2 checks 2, 3, 6, 7, 10, 11 … · P4 checks 4–7, 12–15 · P8 checks 8–15</li>
+        <li>At the receiver, recheck each group → the failed parities add up to the <b>error position</b> (syndrome)</li>
+      </ul>
+      <p><b>Hamming distance</b> = number of bits that differ between two codewords. To detect s errors you need d<sub>min</sub> = s + 1. To correct t errors you need d<sub>min</sub> = 2t + 1.</p></div>
+    <div class="card"><h3>Which technique where?</h3>
+      <div class="tbl"><table>
+        <tr><th>Technique</th><th>Does</th><th>Used in</th></tr>
+        <tr><td>Parity</td><td>Detects 1-bit</td><td>RAM, UART, simple IoT</td></tr>
+        <tr><td>Checksum</td><td>Detects</td><td>IP, TCP, UDP, file transfer</td></tr>
+        <tr><td>CRC</td><td>Detects burst errors</td><td>Ethernet, Wi-Fi, ZIP</td></tr>
+        <tr><td>Hamming</td><td><b>Corrects</b> 1-bit</td><td>ECC memory, satellites</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== W8a ===================== -->
+<section id="w8a">
+  <div class="sh"><div><div class="kick">Week 8 · ★★★</div><h2>Flow control (ARQ protocols)</h2></div><button class="done-btn" data-done="w8a" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Basics</h3>
+      <ul>
+        <li><b>Flow control</b>: the sender must not send faster than the receiver can handle</li>
+        <li><b>Error control</b>: lost or damaged frames are resent</li>
+        <li><b>ARQ</b> (Automatic Repeat reQuest) uses <b>ACKs</b> + <b>timeouts</b></li>
+        <li>No ACK before the timer ends → resend</li>
+      </ul>
+      <p><b>ACK types:</b> Cumulative ACK (got everything up to n), Selective ACK (got these frames), NAK (frame refused / damaged).</p></div>
+    <div class="card"><h3>Stop-and-Wait ARQ</h3>
+      <ul>
+        <li>Send <b>one</b> frame, wait for its ACK, then send the next</li>
+        <li>Frames are numbered <b>0, 1, 0, 1</b>; 1 bit is enough to catch duplicates</li>
+        <li>Window: sender = 1, receiver = 1</li>
+        <li>Simple but <b>slow</b>: the pipe is mostly empty</li>
+      </ul>
+      <p class="eq">Utilization =<span class="fr"><span>frame bits</span><span>R × RTT</span></span></p></div>
+    <div class="card"><h3>Sliding window</h3>
+      <p>Send <b>many frames</b> before waiting for an ACK, to keep the pipe full.</p>
+      <ul>
+        <li><b>Send window</b>: frames sent but not yet ACKed</li>
+        <li><b>Receive window</b>: frames the receiver can accept</li>
+        <li>The window <b>slides</b> forward as ACKs arrive</li>
+      </ul>
+      <div class="tbl"><table>
+        <tr><th></th><th>Sender window</th><th>Receiver window</th></tr>
+        <tr><td>Stop-and-Wait</td><td>1</td><td>1</td></tr>
+        <tr><td>Go-Back-N</td><td>N ≤ 2<sup>m</sup> − 1</td><td>1</td></tr>
+        <tr><td>Selective Repeat</td><td>N ≤ 2<sup>m−1</sup></td><td>N</td></tr>
+      </table></div>
+      <p class="small muted">m = bits in the sequence number.</p></div>
+    <div class="card span"><h3>Go-Back-N vs Selective Repeat <span class="pill a">Quiz 2</span></h3>
+      <div class="tbl"><table>
+        <tr><th></th><th>Go-Back-N ARQ</th><th>Selective Repeat ARQ</th></tr>
+        <tr><td>Frame 3 lost</td><td>Resend <b>frame 3 and all after it</b> (3, 4, 5, …)</td><td>Resend <b>only frame 3</b></td></tr>
+        <tr><td>Receiver</td><td>Accepts frames <b>in order only</b>; discards out-of-order</td><td><b>Buffers</b> out-of-order frames and sorts them</td></tr>
+        <tr><td>ACK</td><td>Cumulative (ACK 3 also covers 2)</td><td>Individual ACK / NAK per frame</td></tr>
+        <tr><td>Bandwidth</td><td>Wasted (good frames resent)</td><td>Efficient</td></tr>
+        <tr><td>Complexity</td><td>Simple, small buffer</td><td>Complex, bigger buffer</td></tr>
+        <tr><td>Best when</td><td>Few errors</td><td>Noisy links</td></tr>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ===================== W8b ===================== -->
+<section id="w8b">
+  <div class="sh"><div><div class="kick">Week 8 · ★★★ Teacher said</div><h2>Network layer and classful addressing</h2></div><button class="done-btn" data-done="w8b" aria-pressed="false">Mark as done</button></div>
+  <div class="cards">
+    <div class="card"><h3>Responsibilities of the network layer</h3>
+      <ol>
+        <li><b>Packetizing</b>: put transport data in a packet with an IP header at the source; take it out at the destination</li>
+        <li><b>Logical addressing</b>: give each device a unique <b>IP address</b></li>
+        <li><b>Routing</b>: find the best path (routing protocols)</li>
+        <li><b>Forwarding</b>: at each router, send the packet to the correct output (forwarding table)</li>
+        <li><b>Fragmentation</b>: split big packets to fit the next link (MTU)</li>
+        <li>Other: <b>error control</b> (header checksum), <b>congestion control</b>, <b>quality of service</b>, <b>security</b></li>
+      </ol></div>
+    <div class="card"><h3>Why IP when we have MAC? <span class="pill a">Quiz 2</span></h3>
+      <div class="tbl"><table>
+        <tr><th></th><th>MAC</th><th>IP</th></tr>
+        <tr><td>Size</td><td>48 bits (hex)</td><td>32 bits (IPv4)</td></tr>
+        <tr><td>Type</td><td>Physical, burned into the NIC</td><td>Logical, assigned</td></tr>
+        <tr><td>Structure</td><td>Flat</td><td>Hierarchical (network + host)</td></tr>
+        <tr><td>Scope</td><td>Local, hop-to-hop</td><td>Global, end-to-end</td></tr>
+        <tr><td>Layer</td><td>Data Link</td><td>Network</td></tr>
+      </table></div>
+      <div class="remember"><b>Easy way:</b> MAC = your CNIC number (who you are). IP = your house address (where to deliver). Routers need the address to find the path.</div></div>
+    <div class="card"><h3>IPv4 address basics</h3>
+      <ul>
+        <li><b>32 bits</b> = 4 octets of 8 bits, written in dotted decimal: 192.168.1.10</li>
+        <li>Two parts: <b>Network ID</b> (which network) + <b>Host ID</b> (which device)</li>
+        <li>The <b>mask</b> shows which bits are network (1s) and which are host (0s)</li>
+        <li><b>Network address</b>: all host bits 0 · <b>Broadcast address</b>: all host bits 1</li>
+      </ul>
+      <p class="eq">Usable hosts = 2<sup>h</sup> − 2 (minus network &amp; broadcast)</p></div>
+    <div class="card span"><h3>Classful addressing table</h3>
+      <div class="tbl"><table>
+        <tr><th>Class</th><th>First bits</th><th>1st octet</th><th>Default mask</th><th>Net / host octets</th><th>No. of networks</th><th>Hosts per network</th><th>Use</th></tr>
+        <tr><td><b>A</b></td><td class="mono">0</td><td>1–126</td><td>255.0.0.0 (/8)</td><td>N.H.H.H</td><td>2<sup>7</sup> = 128 (126 usable)</td><td>2<sup>24</sup> − 2 = 16,777,214</td><td>Very large</td></tr>
+        <tr><td><b>B</b></td><td class="mono">10</td><td>128–191</td><td>255.255.0.0 (/16)</td><td>N.N.H.H</td><td>2<sup>14</sup> = 16,384</td><td>2<sup>16</sup> − 2 = 65,534</td><td>Medium</td></tr>
+        <tr><td><b>C</b></td><td class="mono">110</td><td>192–223</td><td>255.255.255.0 (/24)</td><td>N.N.N.H</td><td>2<sup>21</sup> = 2,097,152</td><td>2<sup>8</sup> − 2 = 254</td><td>Small</td></tr>
+        <tr><td><b>D</b></td><td class="mono">1110</td><td>224–239</td><td>none</td><td>-</td><td>1 block</td><td>-</td><td>Multicast</td></tr>
+        <tr><td><b>E</b></td><td class="mono">1111</td><td>240–255</td><td>none</td><td>-</td><td>1 block</td><td>-</td><td>Reserved / experimental</td></tr>
+      </table></div></div>
+    <div class="card"><h3>Special addresses</h3>
+      <div class="tbl"><table>
+        <tr><td><b>127.x.x.x</b></td><td>Loopback: test your own PC (that's why Class A stops at 126)</td></tr>
+        <tr><td><b>0.0.0.0</b></td><td>"This host / this network"</td></tr>
+        <tr><td><b>255.255.255.255</b></td><td>Limited broadcast</td></tr>
+        <tr><td><b>10.0.0.0/8</b></td><td>Private (Class A)</td></tr>
+        <tr><td><b>172.16 – 172.31</b></td><td>Private (Class B)</td></tr>
+        <tr><td><b>192.168.0.0/16</b></td><td>Private (Class C)</td></tr>
+      </table></div></div>
+    <div class="card"><h3>How to solve a classful question</h3>
+      <ol>
+        <li>Look at the <b>first octet</b> → find the class</li>
+        <li>Write the <b>default mask</b></li>
+        <li><b>Network address</b>: keep the network octets, set host octets to 0</li>
+        <li><b>Broadcast</b>: set host octets to 255</li>
+        <li><b>Hosts</b> = 2<sup>h</sup> − 2</li>
+      </ol>
+      <div class="good"><b>Example:</b> 172.16.45.10 → Class B → 255.255.0.0 → network 172.16.0.0 → broadcast 172.16.255.255 → 65,534 hosts</div></div>
+    <div class="card"><h3>Problems with classful → classless (CIDR)</h3>
+      <ul>
+        <li>Fixed sizes, rigid</li>
+        <li><b>Huge wastage</b>: need 500 hosts? Class C gives 254 (too small), Class B gives 65,534 (too big)</li>
+        <li>Led to <b>IPv4 address exhaustion</b></li>
+      </ul>
+      <p><b>CIDR</b> (Classless Inter-Domain Routing): no classes, any prefix such as /20, /26. Written as 192.168.1.0/26.</p>
+      <ul><li>Flexible, less waste</li><li>Supports <b>VLSM</b></li><li><b>Route aggregation</b> → smaller routing tables</li></ul></div>
+    <div class="card"><h3>Classful vs classless</h3>
+      <div class="tbl"><table>
+        <tr><th>Classful</th><th>Classless (CIDR)</th></tr>
+        <tr><td>Fixed classes A–E</td><td>No classes</td></tr>
+        <tr><td>Mask fixed by class</td><td>Any prefix /n</td></tr>
+        <tr><td>Wastes addresses</td><td>Efficient</td></tr>
+        <tr><td>Old system</td><td>Used today</td></tr>
+      </table></div>
+      <p><b>FLSM</b>: all subnets the same size. <b>VLSM</b>: different sizes as needed (e.g. Students /22, Teachers /25, Servers /27).</p></div>
+  </div>
+</section>
+
+<!-- ===================== SOLVED ===================== -->
+<section id="solved">
+  <div class="sh"><div><div class="kick">Practice</div><h2>Solved numericals (from your assignments, quizzes and Kurose Ch 1)</h2></div><button class="done-btn" data-done="solved" aria-pressed="false">Mark as done</button></div>
+  <div class="cards wide">
+
+  <details><summary>Assignment 1 Q3 · Propagation delay</summary><div class="body">
+    <p class="q">Packet of 1000 bytes, distance 2500 km, speed 2.5 × 10⁸ m/s, rate 2 Mbps.</p>
+    <ol class="steps">
+      <li><span>d<sub>prop</sub> =<span class="fr"><span>d</span><span>s</span></span>=<span class="fr"><span>2,500,000 m</span><span>2.5 × 10⁸ m/s</span></span><span class="ans">= 0.01 s = 10 ms</span></span></li>
+      <li><span>(Extra) d<sub>trans</sub> =<span class="fr"><span>8000 bits</span><span>2 × 10⁶ bps</span></span>= 4 ms</span></li>
+      <li><span>In general d<sub>prop</sub> =<span class="fr"><span>d</span><span>s</span></span>. It does <b>not</b> depend on packet length or on transmission rate.</span></li>
+    </ol></div></details>
+
+  <details><summary>Assignment 1 Q4 · The bottleneck dilemma</summary><div class="body">
+    <p class="q">R1 = 2 Mbps, R2 = 10 Mbps, R3 = 4 Mbps. File = 10 MB. (b) R2 is shared by 5 other users.</p>
+    <ol class="steps">
+      <li><span>Throughput = min(2, 10, 4) = <b>2 Mbps</b> (R1 is the bottleneck)</span></li>
+      <li><span>File = 10 × 8 × 10⁶ = 80 × 10⁶ bits</span></li>
+      <li><span>T =<span class="fr"><span>80 × 10⁶</span><span>2 × 10⁶</span></span><span class="ans">= 40 s</span></span></li>
+      <li><span>(b) 6 users on R2 →<span class="fr"><span>10</span><span>6</span></span>= 1.67 Mbps → now <b>R2 is the bottleneck</b></span></li>
+      <li><span>T =<span class="fr"><span>80 × 10⁶</span><span>1.67 × 10⁶</span></span><span class="ans">≈ 48 s</span></span></li>
+    </ol></div></details>
+
+  <details><summary>Assignment 1 Q5 · Multi-hop nodal delay</summary><div class="body">
+    <p class="q">L = 1500 bytes, 4 links, R = 100 Mbps, d<sub>prop</sub> = 5 ms, d<sub>proc</sub> = 10 µs, queue of 3 packets at each router.</p>
+    <ol class="steps">
+      <li><span>d<sub>trans</sub> =<span class="fr"><span>1500 × 8</span><span>100 × 10⁶</span></span>=<span class="fr"><span>12,000</span><span>10⁸</span></span>= 0.12 ms</span></li>
+      <li><span>d<sub>queue</sub> = 3 × 0.12 = 0.36 ms</span></li>
+      <li><span>d<sub>nodal</sub> = 0.01 + 0.36 + 0.12 + 5 = <b>5.49 ms</b></span></li>
+      <li><span>Total = 4 × 5.49 <span class="ans">= 21.96 ms</span></span></li>
+    </ol>
+    <p class="small muted">Write the assumption: the same queue and processing delay at every hop.</p></div></details>
+
+  <details><summary>Quiz 1 Q4 · End-to-end throughput</summary><div class="body">
+    <p class="q">R1 = 100 Mbps, R3 = 10 Mbps (R2 in the middle).</p>
+    <ol class="steps">
+      <li><span>Throughput = min(R1, R2, R3)</span></li>
+      <li><span class="ans">= 10 Mbps (if R2 ≥ 10 Mbps); the slowest link decides</span></li>
+    </ol></div></details>
+
+  <details><summary>Kurose · Store-and-forward end-to-end delay</summary><div class="body">
+    <p class="q">One 1500-byte packet over 3 links (2 routers), each 2 Mbps. Ignore other delays.</p>
+    <ol class="steps">
+      <li><span><span class="fr"><span>L</span><span>R</span></span>=<span class="fr"><span>12,000</span><span>2 × 10⁶</span></span>= 6 ms</span></li>
+      <li><span>N ×<span class="fr"><span>L</span><span>R</span></span>= 3 × 6 <span class="ans">= 18 ms</span></span></li>
+      <li><span>3 packets: (3 + 3 − 1) × 6 = <b>30 ms</b></span></li>
+    </ol></div></details>
+
+  <details><summary>Kurose · Circuit switching with TDM</summary><div class="body">
+    <p class="q">File 640,000 bits. Links 1.536 Mbps with 24 TDM slots. Setup 500 ms.</p>
+    <ol class="steps">
+      <li><span>Rate per circuit =<span class="fr"><span>1.536 Mbps</span><span>24</span></span>= 64 kbps</span></li>
+      <li><span>Transfer =<span class="fr"><span>640,000</span><span>64,000</span></span>= 10 s</span></li>
+      <li><span>Total = 10 + 0.5 <span class="ans">= 10.5 s</span></span></li>
+    </ol></div></details>
+
+  <details><summary>Kurose · Packet vs circuit: number of users</summary><div class="body">
+    <p class="q">1 Mbps link. Each user needs 100 kbps when active and is active 10% of the time.</p>
+    <ol class="steps">
+      <li><span>Circuit switching:<span class="fr"><span>1 Mbps</span><span>100 kbps</span></span><span class="ans">= 10 users</span></span></li>
+      <li><span>Packet switching: about <b>35 users</b>. The chance that more than 10 are active together is only ≈ 0.0004.</span></li>
+    </ol></div></details>
+
+  <details><summary>Kurose · Where is the first bit?</summary><div class="body">
+    <p class="q">L = 120 bits, R = 56 kbps, s = 2.5 × 10⁸ m/s. Find d where d<sub>prop</sub> = d<sub>trans</sub>.</p>
+    <ol class="steps">
+      <li><span>d<sub>trans</sub> =<span class="fr"><span>120</span><span>56,000</span></span>= 2.14 ms</span></li>
+      <li><span>d = s × d<sub>trans</sub> = 2.5 × 10⁸ × 0.00214 <span class="ans">≈ 536 km</span></span></li>
+      <li><span>If d<sub>prop</sub> &gt; d<sub>trans</sub>, the first bit is still on the link when the last bit leaves. If smaller, the first bit has already reached B.</span></li>
+    </ol></div></details>
+
+  <details><summary>Kurose · Bandwidth-delay product</summary><div class="body">
+    <p class="q">Hosts 20,000 km apart, R = 2 Mbps, s = 2.5 × 10⁸ m/s.</p>
+    <ol class="steps">
+      <li><span>d<sub>prop</sub> =<span class="fr"><span>2 × 10⁷</span><span>2.5 × 10⁸</span></span>= 0.08 s</span></li>
+      <li><span>R × d<sub>prop</sub> = 2 × 10⁶ × 0.08 <span class="ans">= 160,000 bits</span></span></li>
+    </ol></div></details>
+
+  <details><summary>Assignment 2 Q1 · CRC</summary><div class="body">
+    <p class="q">Dataword 110101, divisor 1011. (b) Check the received word 110101001.</p>
+    <ol class="steps">
+      <li><span>Divisor has 4 bits → append <b>3 zeros</b> → 110101<b>000</b></span></li>
+      <li><span>Divide with XOR:</span></li>
+    </ol>
+<pre>         111101   ← quotient
+1011 ) 110101000
+       1011
+       ----
+        1100
+        1011
+        ----
+         1111
+         1011
+         ----
+          1000
+          1011
+          ----
+           0110
+           0000
+           ----
+            1100
+            1011
+            ----
+             111  ← remainder</pre>
+    <p class="ans">Codeword = 110101 111</p>
+    <p>(b) Divide 110101001 by 1011 → remainder <b>110</b> ≠ 000 → <b>error detected</b>.</p></div></details>
+
+  <details><summary>Assignment 2 Q2 · Hamming (15, 11)</summary><div class="body">
+    <p class="q">11-bit data 10110101101, even parity. (e) Check the received code 101101001011101.</p>
+    <ol class="steps">
+      <li><span>Parity positions: <b>1, 2, 4, 8</b></span></li>
+      <li><span>Data left to right in 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15</span></li>
+      <li><span>P1 (1,3,5,7,9,11,13,15): four 1s → <b>0</b> · P2: five 1s → <b>1</b> · P4: five 1s → <b>1</b> · P8: four 1s → <b>0</b></span></li>
+      <li><span class="ans">Code = 011101100101101</span></li>
+    </ol>
+    <div class="tbl"><table class="mono small">
+      <tr><th>Pos</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+      <tr><th>Type</th><td>P1</td><td>P2</td><td>D</td><td>P4</td><td>D</td><td>D</td><td>D</td><td>P8</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td></tr>
+      <tr><th>Bit</th><td><b>0</b></td><td><b>1</b></td><td>1</td><td><b>1</b></td><td>0</td><td>1</td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    </table></div>
+    <p><b>(e)</b> Group 1: six 1s (even, 0) · Group 2: four 1s (even, 0) · Group 4: five 1s (odd, 1) · Group 8: five 1s (odd, 1)</p>
+    <p class="ans">Syndrome = 8 + 4 = 12 → flip bit 12 → 101101001010101</p></div></details>
+
+  <details><summary>Slides · Stop-and-Wait utilization</summary><div class="body">
+    <p class="q">1 Mbps line, round trip 20 ms, frames of 1000 bits.</p>
+    <ol class="steps">
+      <li><span>BDP = 10⁶ × 0.02 = 20,000 bits</span></li>
+      <li><span>U =<span class="fr"><span>1000</span><span>20,000</span></span><span class="ans">= 5%</span></span></li>
+      <li><span>Window of 15 frames:<span class="fr"><span>15,000</span><span>20,000</span></span>= <b>75%</b></span></li>
+    </ol></div></details>
+
+  <details><summary>Slides · ALOHA throughput</summary><div class="body">
+    <p class="q">200-bit frames on a 200 kbps channel. The system makes 1000 frames/s.</p>
+    <ol class="steps">
+      <li><span>T<sub>fr</sub> =<span class="fr"><span>200</span><span>200,000</span></span>= 1 ms → 1 frame per ms → G = 1</span></li>
+      <li><span>Pure: S = 1 × e<sup>−2</sup> <span class="ans">= 13.5% → 135 frames/s survive</span></span></li>
+      <li><span>Slotted: S = 1 × e<sup>−1</sup> <span class="ans">= 36.8% → 368 frames/s</span></span></li>
+    </ol></div></details>
+
+  <details><summary>Teacher said · Classful IP</summary><div class="body">
+    <p class="q">For 172.16.45.10 find the class, mask, network, broadcast and hosts.</p>
+    <ol class="steps">
+      <li><span>172 is in 128–191 → <b>Class B</b>, mask 255.255.0.0 (/16)</span></li>
+      <li><span>Network = 172.16.0.0 · Broadcast = 172.16.255.255</span></li>
+      <li><span>Hosts = 2¹⁶ − 2 <span class="ans">= 65,534</span></span></li>
+    </ol></div></details>
+  </div>
+</section>
+
+<!-- ===================== PRACTICE ===================== -->
+<section id="practice">
+  <div class="sh"><div><div class="kick">Practice</div><h2>Practice set: try these yourself</h2></div><button class="done-btn" data-done="practice" aria-pressed="false">Mark as done</button></div>
+  <div class="cards wide">
+    <details><summary>P1 · Total delay on one link</summary><div class="body">
+      <p class="q">L = 1500 bytes, R = 10 Mbps, distance 1000 km, s = 2 × 10⁸ m/s. Find d<sub>trans</sub>, d<sub>prop</sub> and the total.</p>
+      <ol class="steps"><li><span>d<sub>trans</sub> =<span class="fr"><span>12,000</span><span>10⁷</span></span>= 1.2 ms</span></li><li><span>d<sub>prop</sub> =<span class="fr"><span>10⁶</span><span>2 × 10⁸</span></span>= 5 ms</span></li><li><span class="ans">Total = 6.2 ms</span></li></ol></div></details>
+    <details><summary>P2 · Throughput and file time</summary><div class="body">
+      <p class="q">Links of 500 kbps, 2 Mbps and 1 Mbps. File = 4 MB.</p>
+      <ol class="steps"><li><span>Throughput = 500 kbps</span></li><li><span>T =<span class="fr"><span>32 × 10⁶</span><span>0.5 × 10⁶</span></span><span class="ans">= 64 s</span></span></li></ol></div></details>
+    <details><summary>P3 · Traffic intensity</summary><div class="body">
+      <p class="q">L = 1000 bits, R = 1 Mbps. Find I for a = 800 and a = 1200 packets/s.</p>
+      <ol class="steps"><li><span>I =<span class="fr"><span>1000 × 800</span><span>10⁶</span></span>= 0.8 → large but finite delay</span></li><li><span>I =<span class="fr"><span>1000 × 1200</span><span>10⁶</span></span>= 1.2 &gt; 1 → <b>queue grows forever</b></span></li></ol></div></details>
+    <details><summary>P4 · Stop-and-Wait</summary><div class="body">
+      <p class="q">2 Mbps, RTT 10 ms, frame 2000 bits. Utilization?</p>
+      <ol class="steps"><li><span>BDP = 2 × 10⁶ × 0.01 = 20,000 bits</span></li><li><span>U =<span class="fr"><span>2000</span><span>20,000</span></span><span class="ans">= 10%</span></span></li></ol></div></details>
+    <details><summary>P5 · CRC from the slides</summary><div class="body">
+      <p class="q">Message 101110001, generator 1101. Find the codeword.</p>
+      <ol class="steps"><li><span>Append 3 zeros → 101110001000</span></li><li><span>Remainder = <b>101</b></span></li><li><span class="ans">Codeword = 101110001101</span></li></ol></div></details>
+    <details><summary>P6 · Hamming (7, 4)</summary><div class="body">
+      <p class="q">Encode 1101 with even parity.</p>
+      <ol class="steps"><li><span>Data at 3, 5, 6, 7 = 1, 1, 0, 1</span></li><li><span>P1 (3,5,7) = 1 · P2 (3,6,7) = 0 · P4 (5,6,7) = 0</span></li><li><span class="ans">Code = 1010101</span></li></ol></div></details>
+    <details><summary>P7 · Hamming (15, 11) error (slides practice Q3)</summary><div class="body">
+      <p class="q">Received 101101011111001. Find and correct the error.</p>
+      <ol class="steps"><li><span>Group 1: five 1s (odd, 1) · Group 2: five 1s (odd, 1) · Group 4: four 1s (even, 0) · Group 8: six 1s (even, 0)</span></li><li><span>Syndrome = 2 + 1 = <b>3</b></span></li><li><span class="ans">Flip bit 3 → 100101011111001</span></li></ol></div></details>
+    <details><summary>P8 · ALOHA at lower load</summary><div class="body">
+      <p class="q">Same channel (T<sub>fr</sub> = 1 ms). Throughput at 500 and 250 frames/s?</p>
+      <ol class="steps"><li><span>500 → G = 0.5: pure 18.4% (92 frames) · slotted 30.3% (151 frames)</span></li><li><span>250 → G = 0.25: pure 15.2% (38 frames) · slotted 19.5% (49 frames)</span></li></ol></div></details>
+    <details><summary>P9 · Find the class</summary><div class="body">
+      <p class="q">10.5.6.7 · 200.10.20.30 · 230.1.1.1</p>
+      <ol class="steps"><li><span>10.5.6.7 → <b>A</b>, network 10.0.0.0, broadcast 10.255.255.255, 16,777,214 hosts</span></li><li><span>200.10.20.30 → <b>C</b>, network 200.10.20.0, broadcast 200.10.20.255, 254 hosts</span></li><li><span>230.1.1.1 → <b>D</b>, multicast (no hosts)</span></li></ol></div></details>
+    <details><summary>P10 · Subnetting a Class C</summary><div class="body">
+      <p class="q">Split 192.168.1.0/24 into 4 equal subnets.</p>
+      <ol class="steps"><li><span>4 subnets = 2² → borrow 2 bits → <b>/26</b>, mask 255.255.255.192</span></li><li><span>Each = 2⁶ = 64 addresses, 62 hosts</span></li><li><span class="ans">.0, .64, .128, .192</span></li></ol></div></details>
+    <details><summary>P11 · Checksum</summary><div class="body">
+      <p class="q">8-bit sections 10101001 and 00111001. Find the checksum.</p>
+      <ol class="steps"><li><span>Sum = 11100010 (no carry)</span></li><li><span class="ans">Checksum = complement = 00011101</span></li></ol></div></details>
+    <details><summary>P12 · Mesh topology</summary><div class="body">
+      <p class="q">8 devices in a full mesh.</p>
+      <ol class="steps"><li><span>Cables =<span class="fr"><span>8 × 7</span><span>2</span></span><span class="ans">= 28</span></span></li><li><span>Ports per device = 7</span></li></ol></div></details>
+  </div>
+</section>
+
+<!-- ===================== PAST ===================== -->
+<section id="past">
+  <div class="sh"><div><div class="kick">Practice</div><h2>Past quiz &amp; assignment questions</h2></div><button class="done-btn" data-done="past" aria-pressed="false">Mark as done</button></div>
+  <div class="cards wide">
+    <details><summary>Quiz 1 Q1 · "Hello" on WhatsApp from Lahore to Karachi (OSI)</summary><div class="body">
+      <p><b>Sender side (down):</b></p>
+      <ol class="steps">
+        <li><span><b>Application:</b> WhatsApp takes "Hello" and prepares the message for the receiver</span></li>
+        <li><span><b>Presentation:</b> converts to a standard format (UTF-8), <b>encrypts</b> (end-to-end), may compress</span></li>
+        <li><span><b>Session:</b> opens and keeps the session with the WhatsApp server alive</span></li>
+        <li><span><b>Transport:</b> adds <b>port numbers</b>, splits into segments, TCP gives reliability (sequence numbers, ACKs, resend)</span></li>
+        <li><span><b>Network:</b> adds source and destination <b>IP</b>; <b>routing</b> picks the best path Lahore → Karachi, hop by hop</span></li>
+        <li><span><b>Data Link:</b> makes a <b>frame</b>; header has the MAC addresses of the next hop, trailer has the <b>CRC</b></span></li>
+        <li><span><b>Physical:</b> sends <b>bits</b> as radio signals (Wi-Fi / 4G) or light/electric signals in cables</span></li>
+      </ol>
+      <p><b>Receiver side (up):</b> Physical gets bits → Data Link checks the CRC and MAC and removes the header → Network checks the IP → Transport reorders, checks and ACKs, delivers to the WhatsApp port → Session → Presentation <b>decrypts</b> → Application shows "Hello".</p>
+      <div class="tip"><b>Tip:</b> Draw two 7-layer stacks with arrows down and up.</div></div></details>
+    <details><summary>Quiz 1 Q2 · Packet switching vs circuit switching</summary><div class="body">
+      <p><b>Packet switching:</b> data is split into packets that travel on their own over shared links (store-and-forward). No reservation.</p>
+      <p><b>Circuit switching:</b> a dedicated path is reserved for the whole communication.</p>
+      <p><b>Advantage of PS:</b> efficient sharing, more users, no setup. <b>Disadvantage:</b> queuing delay and packet loss under congestion; no guaranteed rate.</p></div></details>
+    <details><summary>Quiz 1 Q3 · Delay and its types</summary><div class="body">
+      <p>Delay is the time a packet takes to go from one node to the next. At each node: <b>processing</b> (check header), <b>queuing</b> (wait in buffer), <b>transmission</b><span class="fr"><span>L</span><span>R</span></span>and <b>propagation</b><span class="fr"><span>d</span><span>s</span></span>.</p>
+      <p class="eq">d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub></p></div></details>
+    <details><summary>Quiz 2 · Why IP when we have MAC?</summary><div class="body">
+      <p>MAC is a flat physical address that works only inside the local network and changes at each hop. IP is a logical, hierarchical address (network + host), so routers can route across many networks to the final destination. IP = end-to-end, MAC = hop-to-hop. We need both.</p></div></details>
+    <details><summary>Quiz 2 · Header &amp; trailer at the data link layer; device</summary><div class="body">
+      <p><b>Header:</b> source/destination MAC, type, control info. <b>Trailer:</b> CRC/FCS for error detection. <b>Device:</b> switch (also bridge, NIC).</p></div></details>
+    <details><summary>Quiz 2 · Why collisions only in random access?</summary><div class="body">
+      <p><b>Random access:</b> no station controls another; anyone sends when it has data, so two can send together → collision.</p>
+      <p><b>Controlled access:</b> only the station with permission (token / poll / reservation) sends.</p>
+      <p><b>Channelization:</b> each station has its own frequency, time slot or code, so signals don't overlap.</p></div></details>
+    <details><summary>Quiz 2 · Go-Back-N vs Selective Repeat</summary><div class="body">
+      <p><b>GBN:</b> receiver window 1, accepts in order only; on loss, resends the lost frame <b>and all after it</b>; cumulative ACK; simple but wastes bandwidth.</p>
+      <p><b>SR:</b> receiver window N, buffers out-of-order frames; resends <b>only the lost frame</b>; individual ACK/NAK; efficient but complex.</p></div></details>
+    <details><summary>Quiz 2 Q2 · CSMA/CD vs CSMA/CA after a collision</summary><div class="body">
+      <p><b>CSMA/CD:</b> detects the collision while sending → stops → sends a jam signal → waits a random backoff (binary exponential) → resends.</p>
+      <p><b>CSMA/CA:</b> can't detect it; failure is known when <b>no ACK</b> comes → doubles the contention window (bigger random backoff) → resends.</p></div></details>
+    <details><summary>Assignment 1 Q1 · Which OSI layer?</summary><div class="body">
+      <ol class="steps">
+        <li><span>One user can't open a website, others can → local problem: <b>Physical / Data Link</b> (cable, Wi-Fi) or <b>Network</b> (wrong IP / gateway), maybe Application (browser / DNS)</span></li>
+        <li><span>Data corrupted during transfer → <b>Data Link</b> (CRC, hop-to-hop); Transport also checks end-to-end</span></li>
+        <li><span>Encrypt sensitive emails → <b>Presentation</b></span></li>
+        <li><span>Cable damaged → <b>Physical</b> (bits can't pass)</span></li>
+        <li><span>Delay from wrong routing → <b>Network</b> (routing with IP and routing tables)</span></li>
+      </ol></div></details>
+    <details><summary>Assignment 1 Q2 · Networking devices</summary><div class="body">
+      <div class="tbl"><table>
+        <tr><th>Device</th><th>Layer</th><th>Job</th></tr>
+        <tr><td>Repeater</td><td>1</td><td>Regenerates a weak signal, extends distance</td></tr>
+        <tr><td>Hub</td><td>1</td><td>Multiport repeater, sends to <b>all</b> ports</td></tr>
+        <tr><td>Bridge</td><td>2</td><td>Connects two LAN segments, filters by MAC</td></tr>
+        <tr><td>Switch</td><td>2</td><td>Multiport bridge, sends only to the <b>right</b> port (MAC table)</td></tr>
+        <tr><td>Router</td><td>3</td><td>Connects <b>different networks</b>, routes by IP</td></tr>
+        <tr><td>Access point</td><td>2</td><td>Connects wireless devices to the wired LAN</td></tr>
+        <tr><td>Modem</td><td>1</td><td>Digital ↔ analog (modulator-demodulator)</td></tr>
+      </table></div></div></details>
+  </div>
+</section>
+
+<!-- ===================== LIKELY ===================== -->
+<section id="likely">
+  <div class="sh"><div><div class="kick">Practice</div><h2>Likely exam questions</h2></div><button class="done-btn" data-done="likely" aria-pressed="false">Mark as done</button></div>
+  <div class="cards wide">
+    <div class="card"><h3>Short questions <span class="pill g">2–3 marks</span></h3>
+      <details><summary>What is a protocol? Its elements?</summary><div class="body"><p>A set of rules for communication. Elements: syntax, semantics, timing.</p></div></details>
+      <details><summary>Simplex vs half-duplex vs full-duplex?</summary><div class="body"><p>One way only / both ways one at a time / both ways together.</p></div></details>
+      <details><summary>What is store-and-forward?</summary><div class="body"><p>A router receives the whole packet before sending it on the next link.</p></div></details>
+      <details><summary>Routing vs forwarding?</summary><div class="body"><p>Routing = decide the whole path (global). Forwarding = move a packet to the correct output at one router (local).</p></div></details>
+      <details><summary>What is a bottleneck link?</summary><div class="body"><p>The slowest link on the path; it decides the end-to-end throughput.</p></div></details>
+      <details><summary>Why does packet loss happen?</summary><div class="body"><p>The router buffer is full, so new packets are dropped.</p></div></details>
+      <details><summary>What is encapsulation?</summary><div class="body"><p>Each layer adds its header (and the data link layer a trailer) as data goes down the stack.</p></div></details>
+      <details><summary>Single-bit vs burst error?</summary><div class="body"><p>Single-bit: 1 bit changed. Burst: 2 or more bits changed.</p></div></details>
+      <details><summary>What is Hamming distance?</summary><div class="body"><p>The number of bit positions in which two codewords differ.</p></div></details>
+      <details><summary>Why is CSMA/CD not used in Wi-Fi?</summary><div class="body"><p>A wireless device can't detect collisions while sending, and hidden terminals exist, so Wi-Fi avoids collisions (CSMA/CA) instead.</p></div></details>
+      <details><summary>What is the hidden terminal problem?</summary><div class="body"><p>Two stations can't hear each other but both reach the same receiver, so their frames collide there.</p></div></details>
+      <details><summary>What is a loopback address?</summary><div class="body"><p>127.x.x.x (usually 127.0.0.1). Used to test your own computer's network software.</p></div></details>
+      <details><summary>What is CIDR?</summary><div class="body"><p>Classless Inter-Domain Routing: any prefix length (/n) instead of fixed classes. Less waste.</p></div></details>
+      <details><summary>Hub vs switch?</summary><div class="body"><p>A hub (L1) sends to all ports. A switch (L2) learns MAC addresses and sends only to the right port.</p></div></details>
+    </div>
+    <div class="card"><h3>Long questions <span class="pill a">5+ marks</span></h3>
+      <ol>
+        <li>Explain all 7 OSI layers with an example (WhatsApp / email). <a href="#past">See answer</a></li>
+        <li>Compare the OSI and TCP/IP models with a diagram. <a href="#w2">Week 2</a></li>
+        <li>Explain the 4 types of delay with formulas and a diagram. <a href="#w4">Week 4</a></li>
+        <li>Packet switching vs circuit switching (with FDM/TDM). <a href="#w3">Week 3</a></li>
+        <li>Responsibilities of the network layer. <a href="#w8b">Week 8</a></li>
+        <li>Explain classful addressing: all classes, ranges, masks, hosts and problems. <a href="#w8b">Week 8</a></li>
+        <li>Stop-and-Wait, Go-Back-N and Selective Repeat with diagrams. <a href="#w8a">Week 8</a></li>
+        <li>Classification of multiple access protocols; ALOHA vs slotted ALOHA. <a href="#w6">Week 6</a></li>
+        <li>CSMA/CD vs CSMA/CA. <a href="#w7">Week 7</a></li>
+        <li>Error detection techniques: parity, checksum, CRC, Hamming. <a href="#w7">Week 7</a></li>
+        <li>Transmission media: guided vs unguided. <a href="#w4">Week 4</a></li>
+        <li>Network devices and the layer of each. <a href="#past">See answer</a></li>
+      </ol>
+      <div class="tip"><b>For long answers:</b> definition (1 line) → diagram → 4–6 points → example. That is enough for full marks.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEST ===================== -->
+<section id="test">
+  <div class="sh"><div><div class="kick">Last step</div><h2>Self-test flashcards</h2></div></div>
+  <div class="fc" aria-live="polite">
+    <span class="muted small" id="fcnum"></span>
+    <div class="qq" id="fcq"></div>
+    <div class="aa" id="fca" hidden></div>
+  </div>
+  <div class="btns">
+    <button class="btn pri" id="fShow">Show answer</button>
+    <button class="btn" id="fKnow" hidden>I knew it</button>
+    <button class="btn" id="fAgain" hidden>Revise again</button>
+  </div>
+  <p class="muted small" style="text-align:center" id="fscore"></p>
+</section>
+
+<div class="pager bot" id="pgBot"></div>
+</main>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const fr=(a,b)=>'<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';
+  const num=(x,d=4)=>{if(!isFinite(x))return '∞';const r=+x.toFixed(d);return r.toLocaleString('en-US',{maximumFractionDigits:d})};
+  const ms=s=>num(s*1000,4)+' ms';
+
+
+  /* ---------- light / dark mode ---------- */
+  const root=document.documentElement, mb=$('modeBtn');
+  function setMode(m){root.setAttribute('data-mode',m);mb.textContent=m==='dark'?'☀️ Light mode':'🌙 Dark mode';try{localStorage.setItem('cnmid-mode2',m)}catch(e){}}
+  let m0='dark'; try{m0=localStorage.getItem('cnmid-mode2')||'dark'}catch(e){}
+  setMode(m0);
+  mb.addEventListener('click',()=>setMode(root.getAttribute('data-mode')==='dark'?'light':'dark'));
+
+  /* ---------- progress / mark as done ---------- */
+  let done={}; try{done=JSON.parse(localStorage.getItem('cnmid-done')||'{}')}catch(e){}
+  const btns=[...document.querySelectorAll('.done-btn')];
+  function paint(){
+    btns.forEach(b=>{const on=!!done[b.dataset.done];b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Done':'Mark as done'});
+    document.querySelectorAll('aside a[data-t]').forEach(a=>{a.querySelector('.tick').textContent=done[a.dataset.t]?'✓':''});
+    const n=btns.filter(b=>done[b.dataset.done]).length;
+    $('ptxt').textContent=n+' of '+btns.length+' sections done';
+    $('pbar').style.width=(100*n/btns.length)+'%';
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{done[b.dataset.done]=!done[b.dataset.done];try{localStorage.setItem('cnmid-done',JSON.stringify(done))}catch(e){}paint()}));
+  paint();
+
+  /* ---------- one page at a time ---------- */
+  const links=[...document.querySelectorAll('aside a')];
+  const pages=[...document.querySelectorAll('main > section')];
+  const label=id=>{const a=links.find(l=>l.getAttribute('href')==='#'+id);return a?a.childNodes[0].textContent.trim():id};
+  let cur=0;
+  function pagerHTML(){
+    const p=pages[cur-1], n=pages[cur+1];
+    return '<button class="pg prev" data-go="'+(p?p.id:'')+'"'+(p?'':' disabled')+'><small>← Previous</small><span>'+(p?label(p.id):'')+'</span></button>'+
+      '<span class="cnt">Page '+(cur+1)+' of '+pages.length+'</span>'+
+      '<button class="pg next" data-go="'+(n?n.id:'')+'"'+(n?'':' disabled')+'><small>Next →</small><span>'+(n?label(n.id):'')+'</span></button>';
+  }
+  function go(id,setHash){
+    const i=pages.findIndex(s=>s.id===id); if(i<0) return; cur=i;
+    pages.forEach((s,k)=>s.hidden=(k!==i));
+    $('pgTop').innerHTML=pagerHTML(); $('pgBot').innerHTML=pagerHTML();
+    links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on&&window.innerWidth<=900){a.scrollIntoView({block:'nearest',inline:'nearest'})}});
+    window.scrollTo(0,0);
+    if(setHash){try{if(location.hash!=='#'+id) location.hash=id}catch(e){}}
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.pg[data-go]'); if(b&&b.dataset.go){go(b.dataset.go,true);return}
+    const a=e.target.closest('a[href^="#"]'); if(a){const id=a.getAttribute('href').slice(1);if(pages.some(s=>s.id===id)){e.preventDefault();go(id,true)}}
+  });
+  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&pages[cur].id!==id) go(id,false)});
+  document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&pages[cur+1])go(pages[cur+1].id,true);if(e.key==='ArrowLeft'&&pages[cur-1])go(pages[cur-1].id,true)});
+  const start=(location.hash||'').slice(1); go(pages.some(s=>s.id===start)?start:pages[0].id,false);
+
+
+  /* ---------- formula topic filter ---------- */
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    const g=c.dataset.g; document.querySelectorAll('.fx').forEach(f=>f.hidden=!(g==='all'||f.dataset.g===g));
+  }));
+
+  /* ---------- delay calculator ---------- */
+  function delay(){
+    const L=+$('dL').value*8, R=+$('dR').value*1e6, d=+$('dD').value*1000, s=+$('dS').value*1e8, N=Math.max(1,Math.round(+$('dN').value||1)), p=(+$('dP').value||0)*1e-6, q=+$('dQ').value||0;
+    if(!(L>0&&R>0&&s>0)||d<0){$('dOut').innerHTML='<span class="err">Enter positive numbers for L, R and speed.</span>';return}
+    const tr=L/R, pr=d/s, qu=q*tr, nod=p+qu+tr+pr;
+    $('dOut').innerHTML=
+      '<span class="eq">d<sub>trans</sub> ='+fr(num(L)+' bits',num(R)+' bps')+'= <b>'+ms(tr)+'</b></span>'+
+      '<span class="eq">d<sub>prop</sub> ='+fr(num(d)+' m',num(s)+' m/s')+'= <b>'+ms(pr)+'</b></span>'+
+      '<span>d<sub>queue</sub> = '+q+' × '+ms(tr)+' = <b>'+ms(qu)+'</b> · d<sub>proc</sub> = <b>'+ms(p)+'</b></span>'+
+      '<span>d<sub>nodal</sub> = <b>'+ms(nod)+'</b></span>'+
+      '<span class="big">Total for '+N+' link'+(N>1?'s':'')+' = '+N+' × '+ms(nod)+' = '+ms(N*nod)+'</span>';
+  }
+  ['dL','dR','dD','dS','dN','dP','dQ'].forEach(i=>$(i).addEventListener('input',delay)); delay();
+
+  /* ---------- throughput ---------- */
+  function thr(){
+    const rates=$('tR').value.split(/[,\s]+/).filter(Boolean).map(Number);
+    const F=+$('tF').value, U=Math.max(1,Math.round(+$('tU').value||1));
+    if(!rates.length||rates.some(r=>!(r>0))||!(F>0)){$('tOut').innerHTML='<span class="err">Enter link rates like 2, 10, 4 and a file size.</span>';return}
+    const eff=rates.map(r=>r/U), m=Math.min(...eff), i=eff.indexOf(m), bits=F*8e6;
+    $('tOut').innerHTML=
+      (U>1?'<span>Each link shared by '+U+' users → '+eff.map(x=>num(x,3)).join(', ')+' Mbps</span>':'')+
+      '<span>Throughput = min('+eff.map(x=>num(x,3)).join(', ')+') = <b>'+num(m,3)+' Mbps</b> (link R'+(i+1)+' is the bottleneck)</span>'+
+      '<span>File = '+num(F)+' × 8 × 10⁶ = '+num(bits)+' bits</span>'+
+      '<span class="big eq">T ='+fr(num(bits),num(m*1e6))+'= '+num(bits/(m*1e6),3)+' s</span>';
+  }
+  ['tR','tF','tU'].forEach(i=>$(i).addEventListener('input',thr)); thr();
+
+  /* ---------- CRC ---------- */
+  function crcDiv(dividend,g){
+    const k=g.length, z='0'.repeat(k), steps=[]; let w=dividend.slice(0,k), idx=k;
+    while(true){
+      const use=w[0]==='1'?g:z; let x=''; for(let j=0;j<k;j++) x+=(w[j]===use[j]?'0':'1');
+      const rem=x.slice(1);
+      if(idx<dividend.length){ const nxt=rem+dividend[idx]; steps.push(w+' XOR '+use+' = '+x+'  → bring down '+dividend[idx]+' → '+nxt); w=nxt; idx++; }
+      else { steps.push(w+' XOR '+use+' = '+x+'  → remainder '+rem); return {rem,steps}; }
+    }
+  }
+  function crc(){
+    const D=$('cD').value.trim(), G=$('cG').value.trim(), R=$('cR').value.trim(), o=$('cOut');
+    if(!/^[01]+$/.test(D)||!/^1[01]+$/.test(G)){o.innerHTML='<span class="err">Use only 0 and 1. The divisor must start with 1 and have at least 2 bits.</span>';return}
+    const z=G.length-1, r=crcDiv(D+'0'.repeat(z),G);
+    let h='<span>Append '+z+' zeros → <b class="mono">'+D+'0'.repeat(z)+'</b></span><pre>'+r.steps.join('\n')+'</pre>'+
+      '<span class="big">CRC = '+r.rem+' · Codeword = <span class="mono">'+D+' '+r.rem+'</span></span>';
+    if(R){ if(!/^[01]+$/.test(R)||R.length<G.length){h+='<span class="err">Received word: only 0/1, at least as long as the divisor.</span>'}
+      else{const c=crcDiv(R,G);const ok=/^0+$/.test(c.rem);h+='<span>Check '+R+' ÷ '+G+' → remainder <b>'+c.rem+'</b> → '+(ok?'<b style="color:var(--green)">no error</b>':'<b style="color:var(--red)">error detected</b>')+'</span>'}}
+    o.innerHTML=h;
+  }
+  ['cD','cG','cR'].forEach(i=>$(i).addEventListener('input',crc)); crc();
+
+  /* ---------- Hamming ---------- */
+  function hamEncode(d){
+    const m=d.length; let r=0; while((1<<r)<m+r+1) r++;
+    const n=m+r, c=new Array(n+1).fill(0); let k=0;
+    for(let p=1;p<=n;p++){ if(p&(p-1)) c[p]=+d[k++]; }
+    const par=[];
+    for(let i=0;i<r;i++){ const p=1<<i; let s=0; for(let j=1;j<=n;j++) if((j&p)&&j!==p) s^=c[j]; c[p]=s; par.push('P'+p+' = '+s); }
+    return {code:c.slice(1).join(''),r,n,par};
+  }
+  function hamCheck(code){
+    const n=code.length; let s=0; const groups=[];
+    for(let p=1;p<=n;p<<=1){ let ones=0; for(let j=1;j<=n;j++) if(j&p) ones+=+code[j-1]; groups.push('Group '+p+': '+ones+' ones → '+(ones%2)); if(ones%2) s+=p; }
+    return {s,groups};
+  }
+  function ham(){
+    const D=$('hD').value.trim(), R=$('hR').value.trim(), o=$('hOut');
+    if(!/^[01]{1,26}$/.test(D)){o.innerHTML='<span class="err">Enter 1–26 data bits (0 and 1 only).</span>';return}
+    const e=hamEncode(D);
+    let h='<span>'+D.length+' data bits → need r = '+e.r+' parity bits (2<sup>'+e.r+'</sup> ≥ '+D.length+' + '+e.r+' + 1) → '+e.n+'-bit code</span>'+
+      '<span>Parity positions: '+Array.from({length:e.r},(_,i)=>1<<i).join(', ')+'</span>'+
+      '<span>'+e.par.join(' · ')+'</span>'+
+      '<span class="big">Code = <span class="mono">'+e.code+'</span></span>';
+    if(R){ if(!/^[01]{3,31}$/.test(R)){h+='<span class="err">Received code: 0/1 only, 3–31 bits.</span>'}
+      else{const c=hamCheck(R); h+='<span>'+c.groups.join(' · ')+'</span>';
+        if(c.s===0) h+='<span><b style="color:var(--green)">Syndrome 0 → no error</b></span>';
+        else if(c.s>R.length) h+='<span class="err">Syndrome '+c.s+' is outside the code: more than one bit error.</span>';
+        else{const a=R.split('');a[c.s-1]=a[c.s-1]==='1'?'0':'1';h+='<span><b style="color:var(--red)">Syndrome = '+c.s+'</b> → flip bit '+c.s+' → <b class="mono">'+a.join('')+'</b></span>'}}}
+    o.innerHTML=h;
+  }
+  ['hD','hR'].forEach(i=>$(i).addEventListener('input',ham)); ham();
+
+  /* ---------- IP ---------- */
+  function ip(){
+    const v=$('iA').value.trim(), o=$('iOut'), m=v.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?:\s*\/\s*(\d{1,2}))?$/);
+    if(!m||m.slice(1,5).some(x=>+x>255)||(m[5]!==undefined&&+m[5]>32)){o.innerHTML='<span class="err">Type an IP like 172.16.45.10 or 192.168.1.70/26</span>';return}
+    const oc=m.slice(1,5).map(Number), f=oc[0];
+    let cls,pre=null,use;
+    if(f===0){cls='Special (0.x.x.x = this network)'} else if(f===127){cls='Loopback (127.x.x.x), reserved for testing'}
+    else if(f<=126){cls='A';pre=8;use='Very large networks'} else if(f<=191){cls='B';pre=16;use='Medium networks'} else if(f<=223){cls='C';pre=24;use='Small networks'}
+    else if(f<=239){cls='D';use='Multicast'} else {cls='E';use='Reserved / experimental'}
+    const P=m[5]!==undefined?+m[5]:pre;
+    let h='<span>First octet '+f+' → <b>Class '+cls+'</b>'+(use?' ('+use+')':'')+'</span>';
+    if(P===null){ if(m[5]===undefined){o.innerHTML=h+'<span>No hosts, no default mask.</span>';return} }
+    const ipn=((oc[0]<<24)>>>0)+(oc[1]<<16)+(oc[2]<<8)+oc[3];
+    const mask=P===0?0:((0xFFFFFFFF<<(32-P))>>>0), net=(ipn&mask)>>>0, bc=(net|(~mask>>>0))>>>0;
+    const dq=x=>[x>>>24,(x>>>16)&255,(x>>>8)&255,x&255].join('.');
+    const hb=32-P, hosts=hb>=2?Math.pow(2,hb)-2:0;
+    h+='<span>'+(m[5]!==undefined?'Prefix /'+P+' (classless)':'Default mask')+' = <b>'+dq(mask)+'</b> (/'+P+')</span>'+
+      '<span>Network = <b>'+dq(net)+'</b> · Broadcast = <b>'+dq(bc)+'</b></span>'+
+      '<span class="big">Hosts = 2<sup>'+hb+'</sup> − 2 = '+num(hosts)+'</span>'+
+      (hosts>0?'<span class="small muted">Usable range: '+dq(net+1)+' – '+dq(bc-1)+'</span>':'');
+    o.innerHTML=h;
+  }
+  $('iA').addEventListener('input',ip); ip();
+
+  /* ---------- ALOHA ---------- */
+  function aloha(){
+    const F=+$('aF').value, C=+$('aC').value*1000, n=+$('aN').value, o=$('aOut');
+    if(!(F>0&&C>0&&n>=0)){o.innerHTML='<span class="err">Enter positive numbers.</span>';return}
+    const T=F/C, G=n*T, sp=G*Math.exp(-2*G), ss=G*Math.exp(-G);
+    o.innerHTML='<span class="eq">T<sub>fr</sub> ='+fr(F+' bits',num(C)+' bps')+'= '+ms(T)+' · G = '+n+' × '+ms(T)+' = <b>'+num(G,3)+'</b></span>'+
+      '<span>Pure: S = G·e<sup>−2G</sup> = <b>'+num(sp*100,1)+'%</b> → '+num(sp/T,0)+' frames/s succeed</span>'+
+      '<span>Slotted: S = G·e<sup>−G</sup> = <b>'+num(ss*100,1)+'%</b> → '+num(ss/T,0)+' frames/s succeed</span>'+
+      '<span class="small muted">Vulnerable time: pure '+ms(2*T)+', slotted '+ms(T)+'</span>';
+  }
+  ['aF','aC','aN'].forEach(i=>$(i).addEventListener('input',aloha)); aloha();
+
+  /* ---------- flashcards ---------- */
+  const cards=[
+    ['7 OSI layers, top to bottom?','Application, Presentation, Session, Transport, Network, Data Link, Physical'],
+    ['Which layer encrypts and compresses?','Presentation'],
+    ['Which layer routes using IP addresses?','Network'],
+    ['Which layer uses port numbers?','Transport (TCP / UDP)'],
+    ['Data unit at Transport, Network, Data Link?','Segment, Packet, Frame'],
+    ['TCP/IP model layers?','Application, Transport, Internet, Network Access'],
+    ['5 components of data communication?','Message, Sender, Receiver, Medium, Protocol'],
+    ['3 elements of a protocol?','Syntax, Semantics, Timing'],
+    ['Transmission delay formula?',fr('L','R')],
+    ['Propagation delay formula?',fr('d','s')],
+    ['The 4 nodal delays?','Processing, Queuing, Transmission, Propagation'],
+    ['1 packet over N links (store-and-forward)?','N × '+fr('L','R')],
+    ['Traffic intensity formula, and what if it is > 1?',fr('L · a','R')+' ; > 1 → queue grows forever'],
+    ['Links of 5, 2, 8 Mbps. Throughput?','2 Mbps (slowest link)'],
+    ['Does propagation delay depend on packet size?','No, only on distance and speed'],
+    ['When is a packet lost?','When the router buffer is full'],
+    ['Routing vs forwarding?','Routing: choose the path (global). Forwarding: input → output at one router (local)'],
+    ['FDM vs TDM?','FDM: own frequency band. TDM: own time slot'],
+    ['Advantage of packet switching?','More users, efficient sharing, no setup'],
+    ['Fastest guided medium?','Fiber optic (light)'],
+    ['Wi-Fi standard number?','IEEE 802.11'],
+    ['Three wireless link problems?','Path loss, interference, multipath'],
+    ['DLL header and trailer contain?','Header: MAC addresses. Trailer: CRC'],
+    ['3 groups of multiple access protocols?','Random, Controlled, Channelization'],
+    ['Max throughput of pure and slotted ALOHA?','Pure 18.4%, slotted 36.8%'],
+    ['CSMA/CD used in? CSMA/CA used in?','CD: wired Ethernet. CA: Wi-Fi'],
+    ['CRC divisor 1011: how many zeros to append?','3'],
+    ['CRC: remainder ≠ 0 at the receiver means?','Error detected'],
+    ['Hamming parity positions?','1, 2, 4, 8 … (powers of 2)'],
+    ['Which corrects errors: CRC or Hamming?','Hamming (single-bit)'],
+    ['To correct t errors, d_min must be?','2t + 1'],
+    ['Stop-and-Wait sequence numbers?','0 and 1 (1 bit)'],
+    ['GBN: frame 3 lost. Resend?','Frame 3 and all frames after it'],
+    ['SR: frame 3 lost. Resend?','Only frame 3'],
+    ['GBN and SR receiver window?','GBN = 1, SR = N'],
+    ['4 network layer responsibilities?','Packetizing, IP addressing, routing, forwarding'],
+    ['Class of 130.45.2.1 and its mask?','Class B, 255.255.0.0 (/16)'],
+    ['Class C range and hosts?','192–223, 254 hosts'],
+    ['Class D is used for?','Multicast'],
+    ['127.0.0.1 is?','Loopback (test your own PC)'],
+    ['Usable hosts in a /26?','2⁶ − 2 = 62'],
+    ['Main problem of classful addressing?','Fixed sizes waste IP addresses'],
+    ['Hub vs switch?','Hub: all ports (L1). Switch: right port by MAC (L2)'],
+    ['Which device connects different networks?','Router (Layer 3)']
+  ];
+  let order=[],pos=0,known=0;
+  function shuffle(){order=cards.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;known=0}
+  const q=$('fcq'),a=$('fca'),nm=$('fcnum'),sc=$('fscore'),bS=$('fShow'),bK=$('fKnow'),bA=$('fAgain');
+  function render(){
+    if(pos>=order.length){nm.textContent='Finished';q.textContent='You knew '+known+' of '+cards.length+'. Revise the ones you missed, then go again.';a.hidden=true;bS.textContent='Start again';bS.hidden=false;bK.hidden=bA.hidden=true;sc.textContent='';return}
+    const c=cards[order[pos]];nm.textContent='Card '+(pos+1)+' of '+order.length;q.textContent=c[0];a.innerHTML=c[1];a.hidden=true;bS.textContent='Show answer';bS.hidden=false;bK.hidden=bA.hidden=true;sc.textContent='Known so far: '+known;
+  }
+  bS.onclick=()=>{if(pos>=order.length){shuffle();render();return}a.hidden=false;bS.hidden=true;bK.hidden=bA.hidden=false};
+  bK.onclick=()=>{known++;pos++;render()};
+  bA.onclick=()=>{order.push(order[pos]);pos++;render()};
+  shuffle();render();
+})();
+</script>
+
+</body>
+</html>
